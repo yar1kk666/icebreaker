@@ -227,17 +227,25 @@
     s.classList.remove('pressed'); void s.offsetWidth; s.classList.add('pressed');
   });
 
-  // ---------- Section headings drift in as they arrive (always visible at rest) ----------
-  if (!reduce && 'IntersectionObserver' in window) {
-    const seen = new WeakSet();
+  // ---------- Blocks below the fold rise in as they arrive ----------
+  // Only blocks that start below the screen are hidden in advance, so nothing that is already
+  // visible ever jumps; the reveal fades and rises together, staggered within one batch.
+  if (!reduce && 'IntersectionObserver' in window && Element.prototype.animate) {
+    const els = [...document.querySelectorAll('.sec-head, .stat, .route-wrap, .dock, .upg, .track, .feature, .mail, .faq details, .composer, .stamp, .policy')];
+    const below = els.filter((el) => el.getBoundingClientRect().top > innerHeight);
+    below.forEach((el) => el.classList.add('pre-reveal'));
     const io2 = new IntersectionObserver((entries) => {
+      let k = 0;
       entries.forEach((en) => {
-        if (!en.isIntersecting || seen.has(en.target)) return;
-        seen.add(en.target);
-        en.target.animate([{ transform: 'translateY(22px)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        if (!en.isIntersecting) return;
+        io2.unobserve(en.target);
+        const el = en.target;
+        el.classList.remove('pre-reveal');
+        el.animate([{ opacity: 0, translate: '0 26px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 700, delay: Math.min(k++, 6) * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
       });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('.sec-head, .stat, .upg, .card, .feature, .faq details, .policy > div').forEach((el) => io2.observe(el));
+    }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+    below.forEach((el) => io2.observe(el));
   }
 
   // ---------- FAQ: answers slide open and closed instead of jumping ----------
