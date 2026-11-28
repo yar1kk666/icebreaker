@@ -7,48 +7,37 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap">
 <style>
   /* Layout: a live low-poly sea you can sail and smash ice in, then a quiet logbook: the route north, the gallery, support, privacy. */
+  /* One bright, cozy look, like the app's harbor: ice-blue sky, white cards, toy buttons. */
   :root {
-    --bg: #eef6fa;
+    --bg: #e8f4fa;
     --surface: #ffffff;
-    --ink: #0f2a40;
-    --muted: #4b687e;
-    --line: #d2e4ed;
-    --sea: #17809b;
-    --accent: #137894;
-    --sea-deep: #0b4a66;
-    --sea-light: #5cc3d6;
+    --ink: #29456a;
+    --muted: #5d7894;
+    --line: #d6e8f1;
+    --sea: #4db3cc;
+    --accent: #2f8fb0;
+    --sea-deep: #3880cc;
+    --sea-light: #7fd3e6;
     --sky-top: #9fd6ec;
     --sky-low: #e9f7fc;
     --ice: #ffffff;
     --ice-side: #a9dcec;
     --ice-break: #6fd2ea;
-    --hull: #d8443a;
+    --hull: #de564c;
     --deck: #b98652;
+    --go: #5cc27a;
+    --go-dark: #3d945c;
+    --coin: #fac233;
+    --fuel: #f5854d;
+    --drop: rgba(41, 69, 106, 0.09);
     --aurora: 0;
     --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
-    --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #06131e; --surface: #0c2131; --ink: #e4f1f7; --muted: #92afc1; --line: #1b3447;
-      --sea: #0f5873; --accent: #5fcbe3; --sea-deep: #04263a; --sea-light: #2b8fac;
-      --sky-top: #030b16; --sky-low: #0d2f45;
-      --ice: #e3f2f8; --ice-side: #6aa9c2; --ice-break: #49c4e2;
-      --hull: #ef5f50; --deck: #a87445; --aurora: 1;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #06131e; --surface: #0c2131; --ink: #e4f1f7; --muted: #92afc1; --line: #1b3447;
-    --sea: #0f5873; --accent: #5fcbe3; --sea-deep: #04263a; --sea-light: #2b8fac;
-    --sky-top: #030b16; --sky-low: #0d2f45;
-    --ice: #e3f2f8; --ice-side: #6aa9c2; --ice-break: #49c4e2;
-    --hull: #ef5f50; --deck: #a87445; --aurora: 1;
-    color-scheme: dark;
+    --font-body: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+    --font-mono: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    color-scheme: light;
   }
 
   * { box-sizing: border-box; }
@@ -481,6 +470,156 @@
   .feature p { color: var(--muted); font-size: 0.93rem; line-height: 1.45; }
   @media (max-width: 860px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 480px) { .features { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ================= Cozy layer: the app's look ================= */
+  body {
+    font-weight: 600;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 40%, rgba(255,255,255,0.8) 0 2px, transparent 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='146' viewBox='0 0 84 146'%3E%3Cg fill='none' stroke='%23c9e2ee' stroke-width='1.4'%3E%3Cpath d='M42 1 83 24.5v47L42 95 1 71.5v-47z'/%3E%3Cpath d='M42 95v51M0 24.5 -41 1M84 24.5 125 1'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 240px, 300px 300px, 84px 146px;
+  }
+  h1, h2, h3 { font-weight: 700; }
+  h2 { letter-spacing: -0.015em; }
+  h2 em {
+    color: var(--accent);
+    background: linear-gradient(transparent 72%, color-mix(in srgb, var(--sea-light) 45%, transparent) 72% 94%, transparent 94%);
+    border-radius: 6px; padding-inline: 0.06em;
+  }
+  /* Eyebrow = the white pill tag from the screenshots ("• UPGRADES") */
+  .eyebrow {
+    justify-self: start; display: inline-flex; align-items: center; gap: 0.45rem;
+    font: 800 0.8rem/1 var(--font-body); letter-spacing: 0.08em; color: var(--accent);
+    background: var(--surface); border-radius: 999px; padding: 0.5rem 0.9rem;
+    box-shadow: 0 4px 0 var(--drop);
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* Toy buttons: a flat color face over a darker base, like ToyButtonStyle */
+  .btn { border-radius: 20px; padding: 0.7rem 1.3rem; font-weight: 600; }
+  .btn-primary { background: var(--go); color: #fff; box-shadow: 0 6px 0 var(--go-dark); text-shadow: 0 1px 0 rgba(0,0,0,0.12); }
+  .btn-primary:hover { box-shadow: 0 7px 0 var(--go-dark), 0 14px 24px -12px var(--go-dark); }
+  .btn-primary:active { transform: translateY(4px) !important; box-shadow: 0 2px 0 var(--go-dark); }
+  .btn-ghost, .btn-quiet { background: var(--surface); color: var(--ink); box-shadow: 0 6px 0 var(--drop); backdrop-filter: none; }
+  .btn-quiet:hover { box-shadow: 0 6px 0 var(--drop), inset 0 0 0 2px var(--sea-light); }
+  .btn-ghost:active, .btn-quiet:active { transform: translateY(4px) !important; box-shadow: 0 2px 0 var(--drop); }
+
+  /* Hero: bright sky, white pills */
+  .badge { font: 800 0.78rem var(--font-body); letter-spacing: 0.06em; background: var(--surface); box-shadow: 0 4px 0 var(--drop); backdrop-filter: none; padding: 0.3rem 0.9rem 0.3rem 0.3rem; }
+  .badge img { border-radius: 9px; }
+  .hero h1 { color: var(--ink); text-shadow: 0 4px 0 rgba(255, 255, 255, 0.75); }
+  .hero h1 .sub { color: var(--accent); }
+  .hero .lede { color: var(--ink); background: color-mix(in srgb, var(--surface) 78%, transparent); border-radius: 18px; padding: 0.55rem 0.9rem; font-weight: 700; }
+  .hero.is-night h1 .sub { color: #8fe3f5; }
+  .hero.is-night .lede { background: rgba(8, 30, 48, 0.55); }
+  .chip {
+    font: 800 0.82rem var(--font-body); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 0.45rem 0.85rem; box-shadow: 0 3px 0 var(--drop); backdrop-filter: none;
+  }
+  .chip b { color: var(--accent); }
+  .hud .chip.link:hover { background: #fff; box-shadow: 0 3px 0 var(--drop), inset 0 0 0 2px var(--sea-light); }
+  .hint { color: var(--ink); text-shadow: none; background: color-mix(in srgb, var(--surface) 80%, transparent); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.88rem; }
+  .hud .sound-btn { color: var(--ink); background: var(--surface); border: 0; box-shadow: 0 3px 0 var(--drop); }
+  .hud .sound-btn[aria-pressed="true"] { color: var(--accent); }
+  .steam { border-radius: 20px; background: var(--fuel); box-shadow: 0 6px 0 #c4602f; padding: 0.65rem 1.15rem; }
+  .steam.on { box-shadow: 0 2px 0 #c4602f, 0 0 30px rgba(255, 150, 80, 0.85); }
+
+  /* Cards: white, very round, a solid soft drop instead of a hairline */
+  .stat, .feature, .composer, .faq details, .upg, .stamp {
+    background: var(--surface); border-radius: 28px; box-shadow: 0 6px 0 var(--drop);
+  }
+  .stat:hover, .feature:hover { box-shadow: 0 6px 0 var(--drop), 0 0 0 3px var(--sea-light); }
+  .stat b { color: var(--accent); }
+  .stat:nth-child(2) b { color: var(--sea-deep); }
+  .stat:nth-child(3) b { color: var(--go-dark); }
+  .stat:nth-child(4) b { color: var(--fuel); }
+  .feature .f-num {
+    justify-self: start; width: 2.2rem; height: 2.2rem; border-radius: 12px; display: grid; place-items: center;
+    font: 800 0.85rem var(--font-body); color: #fff; background: var(--sea-deep); box-shadow: 0 4px 0 #2a63a3; letter-spacing: 0;
+  }
+  .feature:nth-child(4n+2) .f-num { background: var(--fuel); box-shadow: 0 4px 0 #c4602f; }
+  .feature:nth-child(4n+3) .f-num { background: var(--go); box-shadow: 0 4px 0 var(--go-dark); }
+  .feature:nth-child(4n+4) .f-num { background: var(--coin); box-shadow: 0 4px 0 #d49a17; }
+
+  /* Route: chunky track like "Road to the North Pole" */
+  .route-wrap { background: var(--surface); border-radius: 28px; box-shadow: 0 6px 0 var(--drop); padding: 1.4rem 1.2rem 0.6rem; }
+  .route-wrap::before, .route-fill { left: calc(1.2rem + 10px); top: calc(1.4rem + 9px); height: 8px; border-radius: 8px; }
+  .route-wrap::before { right: 1.2rem; background: #e3eef4; }
+  .route-fill { background: linear-gradient(90deg, var(--sea), var(--sea-deep)); }
+  .stop .dot { background: #e3eef4; border: 4px solid #fff; box-shadow: 0 0 0 2px #c9dbe6; }
+  .stop.passed .dot { background: var(--sea-deep); box-shadow: 0 0 0 2px var(--sea-deep); }
+  .route li:last-child .dot { background: var(--coin); box-shadow: 0 0 0 2px #d49a17; }
+  .stop.here .dot { box-shadow: 0 0 0 2px var(--sea-deep), 0 0 0 8px color-mix(in srgb, var(--sea) 30%, transparent); }
+  .stop .dist { font: 800 0.82rem var(--font-body); }
+  .stop .go { color: var(--go-dark); border: 0; background: color-mix(in srgb, var(--go) 18%, transparent); border-radius: 999px; padding: 0.15rem 0.6rem; }
+  .route-note { background: var(--surface); border-radius: 999px; padding: 0.55rem 1rem; box-shadow: 0 4px 0 var(--drop); justify-self: start; }
+
+  /* Harbor: rows like the in-game upgrade list */
+  .dock { border-radius: 32px; box-shadow: 0 6px 0 var(--drop); background: radial-gradient(120% 90% at 50% 20%, #f4fbfe, #bfe4f1); }
+  .dock-hint, .dock-coins { font: 800 0.82rem var(--font-body); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 0.45rem 0.85rem; box-shadow: 0 3px 0 var(--drop); }
+  .coin { background: var(--coin); box-shadow: inset 0 0 0 2px #dc9419; }
+  .upg-list { border: 0; gap: 0.7rem; }
+  .upg { border: 0; padding: 0.8rem 0.9rem; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.85rem; }
+  .upg-ico {
+    grid-row: 1 / span 3; width: 3rem; height: 3rem; border-radius: 16px; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(180deg, #4a95e0, var(--sea-deep)); box-shadow: 0 4px 0 #2a63a3;
+  }
+  .upg-ico svg { width: 1.6rem; height: 1.6rem; }
+  .upg-name, .upg-stat, .pips { grid-column: 2; }
+  .upg-ctrl { grid-column: 3; }
+  .upg-name { font-size: 1.18rem; }
+  .upg-stat { font-weight: 700; font-size: 0.85rem; }
+  .pips i { height: 8px; max-width: 20px; background: #dfeaf0; }
+  .pips i.on { background: var(--sea); }
+  .round { border: 0; background: #eef5f9; box-shadow: 0 3px 0 var(--drop); }
+  .round:hover:not(:disabled) { background: var(--surface); box-shadow: 0 3px 0 var(--drop), inset 0 0 0 2px var(--sea-light); }
+  .price { font: 800 0.95rem var(--font-body); color: #fff; background: var(--go); border-radius: 999px; padding: 0.35rem 0.7rem; box-shadow: 0 4px 0 var(--go-dark); }
+
+  /* Gallery */
+  .card img { border-radius: 30px; box-shadow: 0 8px 0 var(--drop); }
+  .card figcaption { color: var(--ink); text-align: center; }
+
+  /* Support */
+  .mail { background: linear-gradient(160deg, #56b9da, var(--sea-deep)); border-radius: 32px; box-shadow: 0 8px 0 #2a63a3; }
+  .mail .eyebrow { background: rgba(255,255,255,0.95); color: var(--sea-deep); }
+  .mail ul { color: #eef8fc; }
+  .mail::after { background: rgba(255,255,255,0.14); }
+  .faq { border: 0; gap: 0.7rem; }
+  .faq details { border: 0; padding-inline: 1.2rem; }
+  .faq summary { font-size: 1.1rem; }
+  .faq summary::after { border-color: var(--sea-deep); }
+  .faq details p { font-weight: 600; }
+  .composer { border-radius: 32px; }
+  .topic { border: 0; background: #eef5f9; box-shadow: 0 3px 0 var(--drop); }
+  .topic[aria-checked="true"] { background: var(--sea-deep); color: #fff; box-shadow: 0 3px 0 #2a63a3; }
+  .composer input, .composer select, .composer textarea { border-radius: 16px; background: #f3f8fb; border-color: #e1edf3; font-weight: 600; }
+  .letter { border-radius: 22px; background: #f6fafc; box-shadow: inset 0 0 0 2px #e6f0f5; }
+  .letter-top, .letter pre { font-family: var(--font-body); font-weight: 600; }
+
+  /* Privacy */
+  .stamp { border: 0; padding: 1.6rem; }
+  .stamp strong { color: var(--go-dark); }
+  .stamp::before { content: "✓"; width: 2.6rem; height: 2.6rem; border-radius: 14px; display: grid; place-items: center; font: 800 1.4rem var(--font-body); color: #fff; background: var(--go); box-shadow: 0 4px 0 var(--go-dark); }
+  .policy { background: var(--surface); border-radius: 28px; padding: clamp(1.2rem, 3vw, 1.8rem); box-shadow: 0 6px 0 var(--drop); }
+  .policy .updated { font: 800 0.8rem var(--font-body); color: var(--accent); }
+
+  /* Top bar and footer */
+  .topbar { background: color-mix(in srgb, #ffffff 86%, transparent); box-shadow: 0 4px 0 var(--drop); }
+  .toplinks a { font-weight: 600; }
+  .toplinks a.on { color: #fff; background: var(--sea-deep); }
+  .voyage-bar { height: 4px; background: #e3eef4; }
+  .voyage-fill { background: linear-gradient(90deg, var(--sea), var(--sea-deep)); }
+  .topbar .sound-btn { border: 0; background: #eef5f9; }
+  footer { border: 0; background: var(--surface); border-radius: 32px 32px 0 0; box-shadow: 0 -4px 0 var(--drop); }
+  .to-top { color: var(--sea-deep); }
+  .cur-dot { background: var(--sea-deep); }
+  @media (max-width: 640px) {
+    .upg { grid-template-columns: auto minmax(0, 1fr); }
+    .upg-ico { grid-row: 1 / span 4; align-self: start; }
+    .upg-ctrl { grid-column: 2; grid-row: auto; margin-top: 0.3rem; }
+  }
 </style>
 
 <div class="topbar" id="topbar">
@@ -779,7 +918,7 @@
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
-<script src="hero3d.js"></script>
-<script src="page.js"></script>
-<script src="fx.js"></script>
+<script src="hero3d.js?v=15"></script>
+<script src="page.js?v=15"></script>
+<script src="fx.js?v=15"></script>
 </html>

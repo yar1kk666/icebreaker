@@ -42,6 +42,15 @@
   drawRoute();
 
   // ---------- Harbor upgrades (Balance.Upgrades) ----------
+  // Icons like the blue tiles in the game's upgrade list.
+  const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ICONS = {
+    engine: I('<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M7 13h1M16 13h1M12 8v1"/>'),
+    ram: I('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 3v18"/>'),
+    bunker: I('<path d="M5 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M4 20h12M8 7h4M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>'),
+    hull: I('<path d="M12 3v11M12 4l6 9h-6M3 16h18l-2 4H5z"/>'),
+    nets: I('<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>'),
+  };
   const UPG = [
     { id: 'engine', name: 'Engine', base: 40, stat: (l) => `Top speed ${(7 + 0.7 * l).toFixed(1)} m/s` },
     { id: 'ram', name: 'Ram', base: 50, stat: (l) => `Damage ${100 + 25 * l}%${l >= 10 ? ' · saws' : l >= 8 ? ' · drill' : l >= 4 ? ' · ice blades' : ''}` },
@@ -55,6 +64,7 @@
   if (list) {
     list.innerHTML = UPG.map((u) => `
       <div class="upg" id="upg-${u.id}">
+        <span class="upg-ico" aria-hidden="true">${ICONS[u.id] || ''}</span>
         <span class="upg-name">${u.name}</span>
         <div class="upg-ctrl">
           <button type="button" class="round" data-d="-1" aria-label="Lower ${u.name}">&minus;</button>
