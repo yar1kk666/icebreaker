@@ -749,8 +749,8 @@
     steerTo(); kick();
   });
   canvas.addEventListener('pointermove', (e) => {
-    // Steer only while pressing (tap or drag the water); just moving the mouse past the demo does nothing.
-    if (e.buttons === 0) return;
+    // The boat follows the mouse without pressing; fingers steer while touching.
+    if (e.pointerType !== 'mouse' && e.buttons === 0) return;
     toNdc(e); steerTo();
   });
   // While Full Steam is held, the button captures the pointer, so the canvas gets no moves:
