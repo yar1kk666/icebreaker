@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Icebreaker Support</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* Layout: a live low-poly sea you can sail and smash ice in, then a quiet logbook: the route north, the gallery, support, privacy. */
+  :root {
+    --bg: #eef6fa;
+    --surface: #ffffff;
+    --ink: #0f2a40;
+    --muted: #4b687e;
+    --line: #d2e4ed;
+    --sea: #17809b;
+    --accent: #137894;
+    --sea-deep: #0b4a66;
+    --sea-light: #5cc3d6;
+    --sky-top: #9fd6ec;
+    --sky-low: #e9f7fc;
+    --ice: #ffffff;
+    --ice-side: #a9dcec;
+    --ice-break: #6fd2ea;
+    --hull: #d8443a;
+    --deck: #b98652;
+    --aurora: 0;
+    --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #06131e; --surface: #0c2131; --ink: #e4f1f7; --muted: #92afc1; --line: #1b3447;
+      --sea: #0f5873; --accent: #5fcbe3; --sea-deep: #04263a; --sea-light: #2b8fac;
+      --sky-top: #030b16; --sky-low: #0d2f45;
+      --ice: #e3f2f8; --ice-side: #6aa9c2; --ice-break: #49c4e2;
+      --hull: #ef5f50; --deck: #a87445; --aurora: 1;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #06131e; --surface: #0c2131; --ink: #e4f1f7; --muted: #92afc1; --line: #1b3447;
+    --sea: #0f5873; --accent: #5fcbe3; --sea-deep: #04263a; --sea-light: #2b8fac;
+    --sky-top: #030b16; --sky-low: #0d2f45;
+    --ice: #e3f2f8; --ice-side: #6aa9c2; --ice-break: #49c4e2;
+    --hull: #ef5f50; --deck: #a87445; --aurora: 1;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; }
+  .wrap {
+    max-width: 68rem; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  .eyebrow {
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.75rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ---------- Hero: the sea ---------- */
+  .hero { position: relative; height: clamp(600px, 86vh, 780px); overflow: hidden; background: linear-gradient(180deg, var(--sky-top), var(--sky-low) 55%); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 58%; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--sky-low) 55%, transparent), transparent);
+  }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+  .hero-copy {
+    position: relative; z-index: 2; pointer-events: none;
+    padding-block: clamp(1.5rem, 5vw, 3.5rem) 0;
+    display: grid; gap: 0.6rem; justify-items: start;
+  }
+  .hero-copy > * { pointer-events: auto; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); background: color-mix(in srgb, var(--surface) 70%, transparent);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-radius: 999px; padding: 0.3rem 0.8rem 0.3rem 0.3rem;
+  }
+  .badge img { width: 26px; height: 26px; border-radius: 7px; }
+  .hero h1 {
+    font-size: clamp(3.4rem, 12vw, 8.5rem); font-weight: 700; line-height: 0.88; letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero h1 .sub { display: block; font-size: 0.34em; font-weight: 600; letter-spacing: 0; color: var(--accent); margin-top: 0.35em; }
+  .hero .lede { max-width: 30rem; font-size: 1.08rem; color: var(--ink); font-weight: 500; }
+  .hero nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+  .btn {
+    font-family: var(--font-display); font-weight: 600; font-size: 1rem; text-decoration: none;
+    border-radius: 999px; padding: 0.5rem 1.15rem; display: inline-block; border: 0; cursor: pointer;
+  }
+  .btn-primary { background: var(--hull); color: #fff; box-shadow: 0 6px 0 color-mix(in srgb, var(--hull) 55%, #000); }
+  .btn-primary:active { transform: translateY(3px); box-shadow: 0 3px 0 color-mix(in srgb, var(--hull) 55%, #000); }
+  .btn-ghost { background: color-mix(in srgb, var(--surface) 75%, transparent); color: var(--ink); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .btn:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 3px; }
+
+  .hud {
+    position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
+    padding-bottom: 1rem; pointer-events: none;
+  }
+  .hud .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: end; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+    background: rgba(4, 24, 38, 0.55); color: #e8f6fb; border-radius: 10px; padding: 0.35rem 0.65rem;
+    font-variant-numeric: tabular-nums; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .chip b { color: #8fe3f5; font-weight: 700; }
+  .hint { font-family: var(--font-display); font-weight: 600; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.45); font-size: 0.95rem; }
+
+  /* ---------- Sections ---------- */
+  main { display: grid; gap: clamp(4rem, 9vw, 7rem); padding-block: clamp(3rem, 7vw, 5.5rem) 4rem; }
+  section { scroll-margin-top: 1.5rem; display: grid; gap: 1.6rem; }
+  .sec-head { display: grid; gap: 0.5rem; max-width: 40rem; }
+  h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; }
+  h2 em { font-style: normal; color: var(--accent); }
+  .sec-head p { color: var(--muted); }
+
+  /* Route north: a real sequence with real distances; each stop jumps the demo there */
+  .route-wrap { position: relative; }
+  .route { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+  .route-wrap::before, .route-fill {
+    content: ""; position: absolute; left: 12px; right: 0; top: 11px; height: 3px; border-radius: 3px;
+  }
+  .route-wrap::before { background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px); }
+  .route-fill { right: auto; width: 0; background: var(--accent); transition: width 0.4s linear; z-index: 0; }
+  .route li { min-width: 0; display: grid; }
+  .stop {
+    all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 0.35rem; align-content: start;
+    padding: 0 1rem 1rem 0; border-radius: 14px; position: relative;
+  }
+  .stop:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 4px; }
+  .stop .dot {
+    width: 25px; height: 25px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+    position: relative; z-index: 1; margin-bottom: 0.5rem; transition: transform 0.2s, background 0.2s;
+  }
+  .route li:last-child .dot { border-color: var(--hull); }
+  .stop.passed .dot { background: var(--accent); }
+  .route li:last-child .stop.passed .dot { background: var(--hull); }
+  .stop.here .dot { transform: scale(1.25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .stop:hover .dot { transform: scale(1.2); }
+  .stop .dist { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stop .stop-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
+  .stop .stop-text { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+  .stop .go {
+    justify-self: start; font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; color: var(--hull);
+    border-bottom: 2px solid currentColor; opacity: 0.75; transition: opacity 0.2s;
+  }
+  .stop:hover .go, .stop:focus-visible .go { opacity: 1; }
+  .stop.here .go { color: var(--accent); border-color: transparent; }
+  .route-note { color: var(--muted); }
+  .route-note b { color: var(--ink); }
+
+  /* Harbor: 3D boat on a turntable + upgrade steppers */
+  .harbor-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: stretch; }
+  .dock {
+    position: relative; min-height: 500px; border-radius: 28px; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 20%, var(--sky-low), color-mix(in srgb, var(--sea) 35%, var(--bg)));
+  }
+  .dock canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+  .dock canvas:active { cursor: grabbing; }
+  .dock-hint, .dock-coins {
+    position: absolute; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+    background: rgba(4, 24, 38, 0.55); color: #e8f6fb; border-radius: 10px; padding: 0.35rem 0.65rem; pointer-events: none;
+  }
+  .dock-hint { left: 0.9rem; bottom: 0.9rem; }
+  .dock-coins { right: 0.9rem; top: 0.9rem; display: flex; align-items: center; gap: 0.4rem; font-variant-numeric: tabular-nums; }
+  .coin {
+    display: inline-block; width: 0.95em; height: 0.95em; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 35% 35%, #ffe9a0, #f4b93a 60%, #c98a1c);
+    box-shadow: inset 0 0 0 1.5px rgba(150, 95, 10, 0.5);
+  }
+  .upgrades { display: grid; gap: 1rem; align-content: start; }
+  .upg-list { display: grid; border-top: 1px solid var(--line); }
+  .upg {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem; align-items: center;
+    padding-block: 0.8rem; border-bottom: 1px solid var(--line);
+  }
+  .upg-name { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; }
+  .upg-stat { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .pips { display: flex; gap: 3px; grid-column: 1; }
+  .pips i { width: 100%; max-width: 22px; height: 7px; border-radius: 4px; background: var(--line); transition: background 0.2s; }
+  .pips i.on { background: var(--accent); }
+  .upg-ctrl { grid-column: 2; grid-row: 1 / span 3; display: flex; align-items: center; gap: 0.4rem; }
+  .round {
+    width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+    font: 700 1.2rem/1 var(--font-display); cursor: pointer; display: grid; place-items: center;
+  }
+  .round:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .round:disabled { opacity: 0.35; cursor: default; }
+  .round:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 2px; }
+  .price {
+    min-width: 5.2rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums;
+  }
+  .upg-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .btn-quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+  .btn-quiet:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+
+  /* Gallery */
+  .pano { overflow-x: auto; border-radius: 22px; scrollbar-width: thin; cursor: grab; }
+  .pano-strip { display: flex; width: max-content; }
+  .pano-strip img { height: clamp(360px, 52vw, 560px); width: auto; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+  .carousel { display: grid; gap: 0.8rem; }
+  .track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(210px, 24vw, 290px); gap: clamp(0.8rem, 2vw, 1.4rem);
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem 0.2rem 1.6rem; scrollbar-width: none; perspective: 900px; cursor: grab;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 4px; border-radius: 12px; }
+  .card { margin: 0; scroll-snap-align: start; display: grid; gap: 0.6rem; transition: transform 0.2s ease-out; transform-style: preserve-3d; }
+  .card img {
+    width: 100%; height: auto; border-radius: 20px; display: block; user-select: none; -webkit-user-drag: none;
+    box-shadow: 0 18px 34px -20px rgba(5, 40, 60, 0.6);
+  }
+  .card figcaption { font-family: var(--font-display); font-weight: 600; color: var(--muted); }
+  .car-ctrl { display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+  /* Hero at night (dark theme or the Polar Night sea) */
+  .hero.is-night { --ink: #e4f1f7; --surface: #0c2131; --sky-low: #0d2f45; --accent: #5fcbe3; }
+  .hero .hero-copy h1, .hero .lede, .hero .badge, .hero .btn-ghost { transition: color 0.8s; }
+
+  /* Support */
+  .support-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.2rem, 3vw, 2.5rem); align-items: start; }
+  .mail {
+    background: var(--sea-deep); color: #eaf7fb; border-radius: 26px; padding: clamp(1.4rem, 3vw, 2rem);
+    display: grid; gap: 1rem; position: relative; overflow: hidden;
+  }
+  .mail::after {
+    content: ""; position: absolute; right: -40px; bottom: -50px; width: 190px; height: 150px;
+    background: rgba(255,255,255,0.08);
+    clip-path: polygon(20% 10%, 70% 0%, 100% 35%, 90% 85%, 40% 100%, 0% 60%);
+  }
+  .mail .eyebrow { color: #9fdcec; }
+  .mail .addr { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 3vw, 1.6rem); overflow-wrap: anywhere; user-select: all; }
+  .mail .row { display: flex; flex-wrap: wrap; gap: 0.5rem; position: relative; z-index: 1; }
+  .mail ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; color: #cfe9f2; font-size: 0.95rem; }
+  .mail .note { color: #9fc7d6; font-size: 0.9rem; }
+  .faq { display: grid; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    list-style: none; cursor: pointer; padding: 1rem 2.2rem 1rem 0; position: relative;
+    font-family: var(--font-display); font-weight: 600; font-size: 1.15rem;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; position: absolute; right: 0.3rem; top: 50%; width: 12px; height: 12px; margin-top: -8px;
+    border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent); transform: rotate(45deg); transition: transform 0.2s;
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  .faq summary:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 2px; border-radius: 6px; }
+  .faq details p { padding-bottom: 1.1rem; color: var(--muted); max-width: 60ch; }
+  .faq details.anim { overflow: hidden; box-sizing: border-box; }
+
+  /* Custom cursor: a small dot with a soft glow that trails it (mouse and trackpad only) */
+  .cur-dot, .cur-glow { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; border-radius: 50%; opacity: 0; transition: opacity 0.25s; }
+  .cur-dot {
+    width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--accent);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 10px 2px color-mix(in srgb, var(--sea-light) 70%, transparent);
+    transition: opacity 0.25s, width 0.2s, height 0.2s, margin 0.2s, background 0.2s;
+  }
+  .cur-glow {
+    width: 90px; height: 90px; margin: -45px 0 0 -45px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--sea-light) 45%, transparent) 0%, color-mix(in srgb, var(--sea-light) 14%, transparent) 40%, transparent 70%);
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  html.cursor-on .cur-dot, html.cursor-on .cur-glow { opacity: 1; }
+  html.cursor-on.cursor-hover .cur-dot { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px var(--accent), 0 0 14px 3px color-mix(in srgb, var(--sea-light) 60%, transparent); }
+  html.cursor-on.cursor-down .cur-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+  html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: text !important; }
+
+  /* Report composer */
+  .composer {
+    border-radius: 28px; padding: clamp(1.2rem, 3vw, 2rem); display: grid; gap: 1.2rem;
+    background: var(--surface); box-shadow: 0 0 0 1px var(--line);
+  }
+  .composer-head { display: grid; gap: 0.25rem; }
+  .composer-head h3 { font-size: 1.5rem; font-weight: 600; }
+  .composer-head p { color: var(--muted); }
+  .composer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); }
+  .composer-form { display: grid; gap: 1rem; align-content: start; }
+  .topics { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .topic {
+    font: 600 0.95rem var(--font-display); border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer;
+    background: transparent; color: var(--ink); border: 2px solid var(--line);
+  }
+  .topic[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .topic:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 2px; }
+  .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+  .composer label { display: grid; gap: 0.3rem; font-size: 0.85rem; font-weight: 700; color: var(--muted); min-width: 0; }
+  .composer input, .composer select, .composer textarea {
+    font: 500 1rem var(--font-body); color: var(--ink); background: var(--bg); border: 2px solid var(--line);
+    border-radius: 12px; padding: 0.55rem 0.7rem; width: 100%; min-width: 0;
+  }
+  .composer textarea { resize: vertical; }
+  .composer input:focus, .composer select:focus, .composer textarea:focus { outline: none; border-color: var(--accent); }
+  .letter {
+    border-radius: 18px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); padding: 1rem 1.1rem;
+    display: grid; gap: 0.7rem; align-content: start; min-width: 0;
+  }
+  .letter-top { display: grid; gap: 0.15rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); border-bottom: 1px dashed var(--line); padding-bottom: 0.6rem; overflow-wrap: anywhere; }
+  .letter pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 0.92rem/1.55 var(--font-mono); color: var(--ink); min-height: 9rem; }
+  .letter-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* Privacy */
+  .privacy { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.2rem, 3vw, 2.5rem); align-items: start; }
+  .stamp {
+    border: 3px dashed var(--accent); border-radius: 24px; padding: 1.5rem; display: grid; gap: 0.4rem; justify-items: start;
+    position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem);
+  }
+  .stamp strong { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.05; color: var(--accent); }
+  .stamp p { color: var(--muted); font-size: 0.95rem; }
+  .policy { display: grid; gap: 1.2rem; }
+  .policy h3 { font-size: 1.25rem; font-weight: 600; }
+  .policy div { display: grid; gap: 0.3rem; }
+  .policy p { color: var(--muted); max-width: 62ch; }
+  .policy .updated { font-family: var(--font-mono); font-size: 0.8rem; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; padding-block: 1.6rem 2.4rem; color: var(--muted); font-size: 0.9rem; }
+  footer .coords { font-family: var(--font-mono); font-size: 0.8rem; }
+
+  @media (max-width: 860px) {
+    .route { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+    .route-wrap::before, .route-fill { left: 11px; top: 12px; bottom: 12px; width: 3px; height: auto; right: auto; }
+    .route-wrap::before { background: repeating-linear-gradient(180deg, var(--line) 0 10px, transparent 10px 18px); }
+    .route-fill { bottom: auto; height: 0; transition: height 0.4s linear; }
+    .stop { grid-template-columns: 25px minmax(0, 1fr); column-gap: 1rem; padding: 0 0 0.8rem 0; }
+    .stop .dot { grid-row: span 4; margin: 0; }
+    .harbor-grid, .composer-grid { grid-template-columns: minmax(0, 1fr); }
+    .dock { min-height: 340px; }
+    .fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .fields label:last-child { grid-column: 1 / -1; }
+    .support-grid, .privacy { grid-template-columns: minmax(0, 1fr); }
+    .stamp { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .faq summary::after, .stop .dot, .route-fill, .pips i { transition: none; }
+  }
+
+  /* ---------- Top bar: appears after the hero, scroll spy + a boat that sails as you read ---------- */
+  .topbar {
+    position: fixed; z-index: 50; left: 0; right: 0; top: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: 0 1px 0 var(--line);
+    transform: translateY(calc(-100% - 4px)); transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+  }
+  .topbar.show { transform: none; }
+  .topbar-in { display: flex; align-items: center; gap: 0.8rem; padding-block: 0.55rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--ink); font: 700 1.1rem var(--font-display); flex: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; transition: transform 0.3s; }
+  .brand:hover img { transform: rotate(-12deg) scale(1.08); }
+  .toplinks { display: flex; gap: 0.2rem; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
+  .toplinks::-webkit-scrollbar { display: none; }
+  .toplinks a {
+    position: relative; flex: none; text-decoration: none; color: var(--muted); font: 600 0.95rem var(--font-display);
+    padding: 0.35rem 0.7rem; border-radius: 999px; transition: color 0.2s, background 0.2s;
+  }
+  .toplinks a:hover { color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .toplinks a.on { color: var(--bg); background: var(--accent); }
+  .voyage-bar { position: relative; height: 3px; background: var(--line); }
+  .voyage-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent), var(--hull)); }
+  .mini-boat { position: absolute; top: -13px; left: 0; width: 26px; height: 16px; transform: translateX(-50%); transition: left 0.1s linear; }
+
+  .sound-btn {
+    flex: none; display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;
+    font: 600 0.9rem var(--font-display); color: var(--ink); background: transparent;
+    border: 2px solid var(--line); border-radius: 999px; padding: 0.3rem 0.75rem;
+  }
+  .sound-btn .bars { display: inline-flex; gap: 2px; align-items: end; height: 12px; }
+  .sound-btn .bars i { width: 3px; height: 5px; background: currentColor; border-radius: 2px; }
+  .sound-btn .bars i:nth-child(2) { height: 11px; }
+  .sound-btn .bars i:nth-child(3) { height: 8px; }
+  .sound-btn[aria-pressed="false"] .bars { opacity: 0.6; }
+  .sound-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .sound-btn[aria-pressed="true"] .bars i { animation: eq 0.9s ease-in-out infinite; }
+  .sound-btn[aria-pressed="true"] .bars i:nth-child(2) { animation-delay: -0.3s; }
+  .sound-btn[aria-pressed="true"] .bars i:nth-child(3) { animation-delay: -0.6s; }
+  @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+  .sound-btn:focus-visible, .toplinks a:focus-visible, .brand:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 2px; }
+
+  /* ---------- Hero title: every letter is a little ice block ---------- */
+  .hero h1 .word { display: inline-flex; }
+  .hero h1 .ch { display: inline-block; cursor: pointer; transition: transform 0.25s cubic-bezier(.3,1.6,.5,1), color 0.2s; }
+  .hero h1 .ch:hover { transform: translateY(-0.08em) rotate(-4deg); color: var(--accent); }
+  .hero h1 .ch.hit { animation: crack 0.55s ease-out; }
+  @keyframes crack {
+    0% { transform: translateY(0) rotate(0); }
+    15% { transform: translate(-3px, 4px) rotate(-6deg) scale(0.94); }
+    30% { transform: translate(3px, -2px) rotate(5deg); }
+    45% { transform: translate(-2px, 1px) rotate(-3deg); }
+    100% { transform: none; }
+  }
+  .shard { position: fixed; z-index: 60; width: 9px; height: 9px; pointer-events: none; background: var(--ice-break); clip-path: polygon(50% 0, 100% 100%, 0 80%); }
+
+  /* ---------- Hero HUD controls ---------- */
+  .hud .chip.link { cursor: pointer; border: 0; pointer-events: auto; transition: background 0.2s; }
+  .hud .chip.link:hover { background: rgba(4, 24, 38, 0.8); }
+  .hud-ctrl { display: flex; gap: 0.5rem; align-items: center; pointer-events: auto; }
+  .steam {
+    position: relative; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none;
+    font: 700 0.95rem var(--font-display); letter-spacing: 0.04em; color: #fff;
+    background: linear-gradient(180deg, #f07a4a, #d8443a); border: 0; border-radius: 14px; padding: 0.6rem 1rem;
+    box-shadow: 0 5px 0 #8f2a22, 0 10px 24px -10px rgba(216, 68, 58, 0.8);
+  }
+  .steam::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); transform: translateX(-100%); }
+  .steam.on { transform: translateY(3px); box-shadow: 0 2px 0 #8f2a22, 0 0 30px rgba(255, 140, 70, 0.9); }
+  .steam.on::after { animation: sweep 0.6s linear infinite; }
+  @keyframes sweep { to { transform: translateX(100%); } }
+  .steam:focus-visible { outline: 3px solid #ffd2a8; outline-offset: 3px; }
+  .hud .sound-btn { color: #e8f6fb; border-color: rgba(255,255,255,0.35); background: rgba(4, 24, 38, 0.45); }
+  .hud .sound-btn[aria-pressed="true"] { color: #8fe3f5; border-color: #8fe3f5; }
+  .toast {
+    position: absolute; z-index: 3; left: 50%; top: 58%; transform: translate(-50%, -50%) scale(0.9); opacity: 0; pointer-events: none;
+    font: 700 clamp(1.4rem, 4vw, 2.4rem) var(--font-display); color: #fff; text-align: center; white-space: nowrap;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.25), 0 6px 22px rgba(0,0,0,0.35);
+    transition: opacity 0.25s, transform 0.35s cubic-bezier(.2,1.4,.4,1);
+  }
+  .toast small { display: block; font: 700 0.8rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+  .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  /* ---------- Buttons: magnetic, with an ice burst on click ---------- */
+  .btn { transition: transform 0.2s ease-out, box-shadow 0.2s, background 0.2s; will-change: transform; }
+  .btn-primary:hover { box-shadow: 0 8px 0 color-mix(in srgb, var(--hull) 55%, #000), 0 14px 28px -12px var(--hull); }
+  .burst { position: fixed; z-index: 60; pointer-events: none; width: 8px; height: 8px; background: var(--ice-break); clip-path: polygon(50% 0, 100% 100%, 0 70%); }
+
+  /* ---------- Numbers strip ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.6rem, 2vw, 1rem); perspective: 800px; }
+  .stat {
+    border-radius: 22px; padding: 1.2rem 1.2rem 1.1rem; display: grid; gap: 0.25rem; align-content: start;
+    background: var(--surface); box-shadow: 0 0 0 1px var(--line); transition: transform 0.2s ease-out, box-shadow 0.2s; min-width: 0;
+  }
+  .stat:hover { box-shadow: 0 0 0 2px var(--accent), 0 18px 30px -22px var(--accent); }
+  .stat b { font: 700 clamp(2rem, 4.5vw, 3rem)/1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+
+  /* Footer button */
+  .to-top { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; font: 600 0.95rem var(--font-display); color: var(--accent); }
+  .to-top svg { transition: transform 0.3s; }
+  .to-top:hover svg { transform: translateY(-4px) rotate(-8deg); }
+  .to-top:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 3px; border-radius: 6px; }
+  .stamp { cursor: pointer; transition: transform 0.2s; }
+  .stamp.pressed { animation: stamp 0.45s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes stamp { 0% { transform: scale(1); } 30% { transform: scale(0.92) rotate(-3deg); } 100% { transform: scale(1) rotate(0); } }
+
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brand span { display: none; }
+    .topbar .sound-btn .label { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hint { display: none; }
+    .hud-ctrl { width: 100%; justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .topbar, .btn, .stat, .hero h1 .ch, .toast { transition: none; }
+    .hero h1 .ch.hit, .stamp.pressed, .steam.on::after, .sound-btn .bars i { animation: none !important; }
+  }
+
+  /* Version 2.0 features */
+  .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.6rem, 2vw, 1rem); perspective: 800px; }
+  .feature {
+    border-radius: 22px; padding: 1.1rem 1.1rem 1.2rem; display: grid; gap: 0.4rem; align-content: start; min-width: 0;
+    background: var(--surface); box-shadow: 0 0 0 1px var(--line); transition: transform 0.2s ease-out, box-shadow 0.2s;
+  }
+  .feature:hover { box-shadow: 0 0 0 2px var(--accent), 0 18px 30px -22px var(--accent); }
+  .feature .f-num { font: 700 0.8rem var(--font-mono); color: var(--hull); letter-spacing: 0.08em; }
+  .feature h3 { font-size: 1.2rem; font-weight: 600; }
+  .feature p { color: var(--muted); font-size: 0.93rem; line-height: 1.45; }
+  @media (max-width: 860px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .features { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a href="#top" class="brand"><img src="img/icon.jpg" alt=""><span>Icebreaker</span></a>
+    <nav class="toplinks" aria-label="Page sections">
+      <a href="#voyage" data-spy="voyage">Voyage</a>
+      <a href="#upgrades" data-spy="upgrades">Harbor</a>
+      <a href="#new" data-spy="new">New in 2.0</a>
+      <a href="#gallery" data-spy="gallery">Gallery</a>
+      <a href="#support" data-spy="support">Support</a>
+      <a href="#privacy" data-spy="privacy">Privacy</a>
+    </nav>
+    <button type="button" class="sound-btn" data-sound aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="label">Sound</span></button>
+  </div>
+  <div class="voyage-bar" aria-hidden="true"><span class="voyage-fill" id="voyage-fill"></span>
+    <svg class="mini-boat" id="mini-boat" viewBox="0 0 26 16"><path d="M2 9h22l-3 6H5z" fill="#d8443a"/><rect x="8" y="4" width="9" height="5" rx="1" fill="#faeed6"/><rect x="15" y="0" width="3" height="5" fill="#d8443a"/></svg>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <canvas id="sea" aria-label="A 3D demo of the game: a small wooden icebreaker sails through waves and ice floes. Tap a floe to break it."></canvas>
+  <div class="wrap hero-copy">
+    <span class="badge"><img src="img/icon.jpg" alt="">iPhone game · v2.0</span>
+    <h1 aria-label="Icebreaker: Cozy Arctic Boat"><span class="word" aria-hidden="true"><span class="ch">I</span><span class="ch">c</span><span class="ch">e</span><span class="ch">b</span><span class="ch">r</span><span class="ch">e</span><span class="ch">a</span><span class="ch">k</span><span class="ch">e</span><span class="ch">r</span></span><span class="sub" aria-hidden="true">Cozy Arctic Boat</span></h1>
+    <p class="lede">Steer a tiny wooden boat to the North Pole. Smash ice, rescue penguins, upgrade your ship.</p>
+    <nav aria-label="Sections">
+      <a class="btn btn-primary" href="#support">Get help</a>
+      <a class="btn btn-ghost" href="#privacy">Privacy Policy</a>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="hud">
+    <div class="wrap">
+      <div class="chips">
+        <button type="button" class="chip link" id="hud-zone" title="See the route">Quiet Bay</button>
+        <span class="chip"><b id="hud-dist">0</b> m</span>
+        <span class="chip"><b id="hud-ice">0</b> floes broken</span>
+        <span class="chip"><b id="hud-peng">0</b> penguins aboard</span>
+      </div>
+      <div class="hud-ctrl">
+        <span class="hint" id="hint">Tap the ice to break it, tap the water to steer</span>
+        <button type="button" class="sound-btn" data-sound aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="label">Sound</span></button>
+        <button type="button" class="steam" id="steam" aria-pressed="false">Full Steam</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <section class="stats" aria-label="The game in numbers">
+      <div class="stat"><b data-count="4000">4 000</b><span>meters from the harbor to the North Pole</span></div>
+      <div class="stat"><b data-count="6">6</b><span>seas, each guarded by a boss iceberg</span></div>
+      <div class="stat"><b data-count="50">50</b><span>upgrade levels you can see on the boat</span></div>
+      <div class="stat"><b data-count="0">0</b><span>ads, accounts or trackers</span></div>
+    </section>
+
+    <section id="voyage" aria-labelledby="route-title">
+      <div class="sec-head">
+        <span class="eyebrow">The voyage</span>
+        <h2 id="route-title">Six seas between the harbor and <em>90°N</em></h2>
+        <p>Every trip lasts until your fuel runs out. Come back to the harbor, upgrade, and sail a little farther next time. A boss iceberg with a treasure chest waits at the end of every sea.</p>
+      </div>
+      <div class="route-wrap">
+      <span class="route-fill" id="route-fill" aria-hidden="true"></span>
+      <ol class="route" id="route">
+        <li><button type="button" class="stop" data-m="0" id="stop-0"><span class="dot"></span><span class="dist">0 m</span><span class="stop-name">Quiet Bay</span><span class="stop-text">Calm water and thin floes. Learn to steer with one finger.</span><span class="go">Sail here</span></button></li>
+        <li><button type="button" class="stop" data-m="300" id="stop-1"><span class="dot"></span><span class="dist">300 m</span><span class="stop-name">Ice Fields</span><span class="stop-text">More floes, bigger waves, first combos.</span><span class="go">Sail here</span></button></li>
+        <li><button type="button" class="stop" data-m="900" id="stop-2"><span class="dot"></span><span class="dist">900 m</span><span class="stop-name">Pack Ice</span><span class="stop-text">Thick floes that crack step by step.</span><span class="go">Sail here</span></button></li>
+        <li><button type="button" class="stop" data-m="1800" id="stop-3"><span class="dot"></span><span class="dist">1 800 m</span><span class="stop-name">Polar Night</span><span class="stop-text">Sail by lantern under the northern lights. Sometimes they turn gold.</span><span class="go">Sail here</span></button></li>
+        <li><button type="button" class="stop" data-m="2800" id="stop-4"><span class="dot"></span><span class="dist">2 800 m</span><span class="stop-name">Ice Giants</span><span class="stop-text">Icebergs with orcas and narwhals frozen inside.</span><span class="go">Sail here</span></button></li>
+        <li><button type="button" class="stop" data-m="4000" id="stop-5"><span class="dot"></span><span class="dist">4 000 m</span><span class="stop-name">North Pole</span><span class="stop-text">The goal. Past it lies an endless sea for records.</span><span class="go">Sail here</span></button></li>
+      </ol>
+      </div>
+      <p class="route-note" id="route-note">The demo above is sailing through <b id="route-zone">Quiet Bay</b>. Pick a sea to jump there.</p>
+    </section>
+
+
+    <section id="upgrades" aria-labelledby="harbor-title">
+      <div class="sec-head">
+        <span class="eyebrow">The harbor</span>
+        <h2 id="harbor-title">Every upgrade <em>shows on the boat</em></h2>
+        <p>Same prices and the same ship parts as in the game. Spin the boat, buy upgrades, then take it to sea in the demo.</p>
+      </div>
+      <div class="harbor-grid">
+        <div class="dock">
+          <canvas id="harbor" aria-label="Your boat in the harbor. Drag to turn it."></canvas>
+          <span class="dock-hint">Drag to turn</span>
+          <span class="dock-coins" aria-live="polite"><i class="coin" aria-hidden="true"></i><b id="spent">0</b> coins spent</span>
+        </div>
+        <div class="upgrades">
+          <div id="upg-list" class="upg-list"></div>
+          <div class="upg-actions">
+            <button type="button" class="btn btn-primary" id="to-sea">Take it to sea</button>
+            <button type="button" class="btn btn-quiet" id="upg-max">Max everything</button>
+            <button type="button" class="btn btn-quiet" id="upg-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="new" aria-labelledby="new-title">
+      <div class="sec-head">
+        <span class="eyebrow">Version 2.0</span>
+        <h2 id="new-title">The ice fights <em>back now</em></h2>
+        <p>The biggest update yet: bosses, storms, rage and a boat that turns into a real ice-crushing machine as you upgrade it.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><span class="f-num">01</span><h3>Ice Rage</h3><p>Every floe you smash fills the rage meter. When it is full, for six seconds everything breaks on touch and fuel is free.</p></article>
+        <article class="feature"><span class="f-num">02</span><h3>Power-ups</h3><p>Rafts with a glowing beacon carry dynamite that clears the ice around you, a magnet for coins and a turbine for free Full Steam.</p></article>
+        <article class="feature"><span class="f-num">03</span><h3>Boss icebergs</h3><p>A giant iceberg with a treasure chest guards the end of every sea. Ram it again and again to crack it open.</p></article>
+        <article class="feature"><span class="f-num">04</span><h3>Daily voyage</h3><p>One sea for everyone, the same all day. Chase your best distance of the day with 1.5x coins.</p></article>
+        <article class="feature"><span class="f-num">05</span><h3>Storms</h3><p>Now and then the sky darkens and the waves grow huge. Hold on: every coin is worth double.</p></article>
+        <article class="feature"><span class="f-num">06</span><h3>Golden aurora</h3><p>Under the polar night the northern lights sometimes turn gold, and all coins are worth three times as much.</p></article>
+        <article class="feature"><span class="f-num">07</span><h3>Animal album</h3><p>Six animals to rescue, three of them rare: a seal pup, an arctic fox and a puffin. Fill the album for 1000 coins.</p></article>
+        <article class="feature"><span class="f-num">08</span><h3>Boat skins</h3><p>Arctic, Rusty Barge, Penguin, Midnight and Golden. Each one unlocks with an achievement.</p></article>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="sec-head">
+        <span class="eyebrow">On your iPhone</span>
+        <h2 id="gallery-title">A small boat, <em>a lot of ice</em></h2>
+      </div>
+      <div class="carousel">
+        <div class="track" id="track" tabindex="0" aria-label="More screenshots, scroll sideways">
+          <figure class="card"><img src="img/v2-04-machine.jpg" alt="The fully upgraded boat with a drill, saws and armor in the harbor" width="540" height="1174" loading="lazy" draggable="false"><figcaption>Ice-crushing machine</figcaption></figure>
+          <figure class="card"><img src="img/v2-05-boss.jpg" alt="A boss iceberg with a treasure chest on top" width="540" height="1174" loading="lazy" draggable="false"><figcaption>Boss icebergs</figcaption></figure>
+          <figure class="card"><img src="img/v2-06-rage.jpg" alt="Ice Rage during a storm under the golden aurora" width="540" height="1174" loading="lazy" draggable="false"><figcaption>Ice Rage</figcaption></figure>
+          <figure class="card"><img src="img/v2-07-album.jpg" alt="A rare seal pup joins the animal album" width="540" height="1174" loading="lazy" draggable="false"><figcaption>Rare animals</figcaption></figure>
+        </div>
+        <div class="car-ctrl">
+          <button type="button" class="round" id="car-prev" aria-label="Previous screenshot">&#8592;</button>
+          <button type="button" class="round" id="car-next" aria-label="Next screenshot">&#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <div class="sec-head">
+        <span class="eyebrow">Support</span>
+        <h2 id="support-title">Stuck in the ice? <em>Write to us.</em></h2>
+        <p>Found a bug, lost your progress, or have an idea for the game? We read every message and usually reply within a few days.</p>
+      </div>
+      <div class="support-grid">
+        <div class="mail">
+          <span class="eyebrow">Email</span>
+          <span class="addr" id="email">nikitabaksheevus@gmail.com</span>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="copy-email">Copy email</button>
+          </div>
+          <ul>
+            <li>Your iPhone model and iOS version</li>
+            <li>What happened, and in which sea</li>
+            <li>A screenshot, if you can</li>
+          </ul>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Do I need internet or an account?</summary>
+            <p>No. The game works fully offline and has no accounts, ads or in-app purchases.</p>
+          </details>
+          <details>
+            <summary>Where is my progress saved?</summary>
+            <p>On your iPhone only. Coins, upgrades, records and missions stay on the device. Deleting the app also deletes your progress.</p>
+          </details>
+          <details>
+            <summary>There is no sound.</summary>
+            <p>The game follows the silent switch on the side of your iPhone. Turn it off, raise the volume, and check that Music and Sounds are on in the game's Settings (the gear in the harbor).</p>
+          </details>
+          <details>
+            <summary>My phone gets warm during long voyages.</summary>
+            <p>3D games use the graphics chip a lot. The game lowers its effects automatically when the phone gets hot or Low Power Mode is on.</p>
+          </details>
+          <details>
+            <summary>How do I pause or end a voyage early?</summary>
+            <p>Tap the pause button in the top right corner. You can resume, or end the voyage right away and keep the coins you earned. The game also pauses by itself when you leave the app.</p>
+          </details>
+          <details>
+            <summary>What is Ice Rage?</summary>
+            <p>A meter under the distance fills up as you break ice. Big floes and long combos fill it faster. When it is full, for six seconds every floe breaks on touch and you burn no fuel. Boss icebergs still need ramming.</p>
+          </details>
+          <details>
+            <summary>How does the Daily Voyage work?</summary>
+            <p>Tap Daily in the harbor. Everyone gets the same sea for the whole day, coins are worth 1.5x, and the game keeps your best distance of the day.</p>
+          </details>
+          <details>
+            <summary>How do I unlock boat skins?</summary>
+            <p>Open the palette in the harbor. Each skin shows what unlocks it, for example reaching Pack Ice, breaking 500 floes or rescuing all six kinds of animals.</p>
+          </details>
+          <details>
+            <summary>How do I break big floes?</summary>
+            <p>Ram them several times, or hold Full Steam for extra ramming power. Full Steam burns fuel three times faster, so use it wisely. Upgrading the Ram helps too.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="composer" id="composer">
+        <div class="composer-head">
+          <h3>Write a report in 20 seconds</h3>
+          <p>Fill this in, copy the message, and paste it into an email to us.</p>
+        </div>
+        <div class="composer-grid">
+          <div class="composer-form">
+            <div class="topics" role="radiogroup" aria-label="Topic">
+              <button type="button" class="topic" role="radio" aria-checked="true" data-t="Bug report" id="t-bug">Bug</button>
+              <button type="button" class="topic" role="radio" aria-checked="false" data-t="Lost progress" id="t-lost">Lost progress</button>
+              <button type="button" class="topic" role="radio" aria-checked="false" data-t="Idea for the game" id="t-idea">Idea</button>
+              <button type="button" class="topic" role="radio" aria-checked="false" data-t="Question" id="t-q">Question</button>
+            </div>
+            <div class="fields">
+              <label for="c-model">iPhone model<input id="c-model" type="text" placeholder="iPhone 16 Pro" autocomplete="off"></label>
+              <label for="c-ios">iOS version<input id="c-ios" type="text" placeholder="iOS 26.1" autocomplete="off"></label>
+              <label for="c-sea">Where it happened
+                <select id="c-sea"><option>Harbor</option><option>Quiet Bay</option><option>Ice Fields</option><option>Pack Ice</option><option>Polar Night</option><option>Ice Giants</option><option>North Pole</option><option>Not sure</option></select>
+              </label>
+            </div>
+            <label for="c-text" class="wide">What happened?<textarea id="c-text" rows="4" placeholder="The boat stopped after I hit an iceberg with Full Steam on..."></textarea></label>
+          </div>
+          <div class="letter">
+            <div class="letter-top"><span>To: nikitabaksheevus@gmail.com</span><span id="c-subject">Subject: Icebreaker: Bug report</span></div>
+            <pre id="c-preview"></pre>
+            <div class="letter-actions">
+              <button type="button" class="btn btn-primary" id="c-copy">Copy message</button>
+              <a class="btn btn-quiet" id="c-mail" href="mailto:nikitabaksheevus@gmail.com">Open in Mail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="sec-head">
+        <span class="eyebrow">Privacy Policy</span>
+        <h2 id="privacy-title">Your progress stays <em>on your iPhone</em></h2>
+      </div>
+      <div class="privacy">
+        <div class="stamp">
+          <span class="eyebrow">App Store label</span>
+          <strong>Data Not Collected</strong>
+          <p>No accounts, no analytics, no ads, no tracking. The app never connects to the internet.</p>
+        </div>
+        <div class="policy">
+          <p class="updated">Last updated: November 26, 2026</p>
+          <p>Icebreaker: Cozy Arctic Boat ("the app") is a single-player game that works fully offline.</p>
+          <div>
+            <h3>Data we collect</h3>
+            <p>None. The app does not collect, transmit, share or sell any personal information or usage data. It has no accounts, no analytics, no advertising and no third-party tracking code, and it does not connect to the internet.</p>
+          </div>
+          <div>
+            <h3>Data stored on your device</h3>
+            <p>Your game progress (coins, upgrades, records, missions and settings) is saved only on your device using standard iOS storage. It never leaves your device, and deleting the app removes it.</p>
+          </div>
+          <div>
+            <h3>Children</h3>
+            <p>The app is rated 4+ and does not collect information from anyone, including children.</p>
+          </div>
+          <div>
+            <h3>Changes to this policy</h3>
+            <p>If this policy changes, the updated version will be published on this page with a new date.</p>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <p>Questions about privacy: nikitabaksheevus@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nikita Baksheev · Icebreaker: Cozy Arctic Boat</span>
+    <span class="coords">90°00′00″ N</span>
+    <button type="button" class="to-top" id="to-top"><svg width="22" height="14" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 9h22l-3 6H5z" fill="#d8443a"/><rect x="8" y="4" width="9" height="5" rx="1" fill="#faeed6"/><rect x="15" y="0" width="3" height="5" fill="#d8443a"/></svg>Sail back to the top</button>
+  </div>
+</footer>
+
+<script>
+  // Copy email
+  document.getElementById('copy-email').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const el = document.getElementById('email');
+    try {
+      await navigator.clipboard.writeText(el.textContent.trim());
+      btn.textContent = 'Copied';
+    } catch (err) {
+      const r = document.createRange(); r.selectNodeContents(el);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press Copy';
+    }
+    setTimeout(() => { btn.textContent = 'Copy email'; }, 2200);
+  });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="hero3d.js"></script>
+<script src="page.js"></script>
+<script src="fx.js"></script>
+</html>
