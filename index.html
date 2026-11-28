@@ -368,7 +368,7 @@
   .toplinks a.on { color: var(--bg); background: var(--accent); }
   .voyage-bar { position: relative; height: 3px; background: var(--line); }
   .voyage-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent), var(--hull)); }
-  .mini-boat { position: absolute; top: -13px; left: 0; width: 26px; height: 16px; transform: translateX(-50%); transition: left 0.1s linear; }
+  .mini-boat { position: absolute; top: -13px; left: 0; width: 26px; height: 16px; transform: translateX(-50%); }
 
   .sound-btn {
     flex: none; display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;
@@ -622,7 +622,11 @@
   .toplinks a { font-weight: 600; }
   .toplinks a.on { color: #fff; background: var(--sea-deep); }
   .voyage-bar { height: 4px; background: #e3eef4; }
-  .voyage-fill { background: linear-gradient(90deg, var(--sea), var(--sea-deep)); }
+  .voyage-fill {
+    border-radius: 0 999px 999px 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--sea) 0%, transparent) 0, var(--sea) 72px, var(--sea-deep) 100%);
+    box-shadow: 6px 0 10px -2px color-mix(in srgb, var(--sea-light) 80%, transparent);
+  }
   .topbar .sound-btn { border: 0; background: #eef5f9; }
   footer { border: 0; background: var(--surface); border-radius: 32px 32px 0 0; box-shadow: 0 -4px 0 var(--drop); }
   .to-top { color: var(--sea-deep); }
@@ -660,7 +664,7 @@
     <button type="button" class="sound-btn" data-sound aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="label">Sound</span></button>
   </div>
   <div class="voyage-bar" aria-hidden="true"><span class="voyage-fill" id="voyage-fill"></span>
-    <svg class="mini-boat" id="mini-boat" viewBox="0 0 26 16"><path d="M2 9h22l-3 6H5z" fill="#d8443a"/><rect x="8" y="4" width="9" height="5" rx="1" fill="#faeed6"/><rect x="15" y="0" width="3" height="5" fill="#d8443a"/></svg>
+    <svg class="mini-boat" id="mini-boat" viewBox="0 0 26 16"><path d="M1 9H23L26 8L22 15H4Z" fill="#b07046"/><path d="M1.6 10.6H24.6L23.9 12.1H2.3Z" fill="#de564c"/><rect x="16.2" y="0.5" width="0.9" height="8.6" fill="#804e32"/><path d="M17.3 1.4L22.3 8.2H17.3Z" fill="#faeed6"/><rect x="6.2" y="0.6" width="2.3" height="4.4" rx="0.4" fill="#de564c"/><rect x="4.6" y="5" width="8" height="4" rx="0.6" fill="#faeed6"/><rect x="4" y="4" width="9.2" height="1.6" rx="0.6" fill="#de564c"/><rect x="9.6" y="6" width="1.8" height="1.5" rx="0.3" fill="#466082"/></svg>
   </div>
 </div>
 
@@ -921,7 +925,7 @@
   <div class="wrap">
     <span>© 2026 Nikita Baksheev · Icebreaker: Cozy Arctic Boat</span>
     <span class="coords">90°00′00″ N</span>
-    <button type="button" class="to-top" id="to-top"><svg width="22" height="14" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 9h22l-3 6H5z" fill="#d8443a"/><rect x="8" y="4" width="9" height="5" rx="1" fill="#faeed6"/><rect x="15" y="0" width="3" height="5" fill="#d8443a"/></svg>Sail back to the top</button>
+    <button type="button" class="to-top" id="to-top"><svg width="22" height="14" viewBox="0 0 26 16" aria-hidden="true"><path d="M1 9H23L26 8L22 15H4Z" fill="#b07046"/><path d="M1.6 10.6H24.6L23.9 12.1H2.3Z" fill="#de564c"/><rect x="16.2" y="0.5" width="0.9" height="8.6" fill="#804e32"/><path d="M17.3 1.4L22.3 8.2H17.3Z" fill="#faeed6"/><rect x="6.2" y="0.6" width="2.3" height="4.4" rx="0.4" fill="#de564c"/><rect x="4.6" y="5" width="8" height="4" rx="0.6" fill="#faeed6"/><rect x="4" y="4" width="9.2" height="1.6" rx="0.6" fill="#de564c"/><rect x="9.6" y="6" width="1.8" height="1.5" rx="0.3" fill="#466082"/></svg>Sail back to the top</button>
   </div>
 </footer>
 
@@ -943,7 +947,7 @@
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
-<script src="hero3d.js?v=19"></script>
-<script src="page.js?v=19"></script>
-<script src="fx.js?v=19"></script>
+<script src="hero3d.js?v=20"></script>
+<script src="page.js?v=20"></script>
+<script src="fx.js?v=20"></script>
 </html>

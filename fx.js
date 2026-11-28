@@ -166,8 +166,10 @@
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      fill.style.width = p * 100 + '%';
-      boat.style.left = `calc(${p * 100}% + ${(0.5 - p) * 26}px)`;
+      // The bar ends exactly under the boat's middle; the boat stays inside the bar at both ends.
+      const at = `calc(${p * 100}% + ${(0.5 - p) * 26}px)`;
+      fill.style.width = at;
+      boat.style.left = at;
     };
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
