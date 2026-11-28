@@ -636,6 +636,11 @@
   body { margin: 0; }
   footer { margin-bottom: calc(-1 * env(safe-area-inset-bottom, 0px)); }
   footer .wrap { padding-block: 1.3rem calc(1.3rem + env(safe-area-inset-bottom, 0px)); align-items: center; }
+  /* Same width as the cards above: the white card sits inside the content column. */
+  footer { background: none; box-shadow: none; border-radius: 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  footer .wrap { max-width: calc(68rem - 32px); background: var(--surface); border-radius: 28px 28px 0 0;
+    box-shadow: 0 -4px 0 var(--drop); padding-left: clamp(1rem, 3vw, 1.6rem); padding-right: clamp(1rem, 3vw, 1.6rem); }
   .to-top { background: var(--sea-deep); color: #fff; border-radius: 999px; padding: 0.45rem 0.95rem; box-shadow: 0 4px 0 #2a63a3; }
   .to-top:hover { color: #fff; }
   .to-top:active { translate: 0 3px; box-shadow: 0 1px 0 #2a63a3; }
