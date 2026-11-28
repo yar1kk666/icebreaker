@@ -1,5 +1,14 @@
 // Feel: game sounds, Full Steam, toasts and combos, top bar, title letters, ice bursts, counters.
 (() => {
+  // Hovered things glide back to rest with a soft spring instead of snapping.
+  const settle = (el, ms = 620) => {
+    const from = el.style.transform;
+    el.style.transform = '';
+    if (!from || !el.animate) return;
+    el._settle?.cancel();
+    el._settle = el.animate([{ transform: from }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.3,1.35,.5,1)' });
+  };
+  const unsettle = (el) => { if (el._settle) { el._settle.cancel(); el._settle = null; } };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
   const fine = matchMedia('(pointer: fine)').matches;
@@ -125,9 +134,10 @@
       b.addEventListener('pointermove', (e) => {
         const r = b.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        unsettle(b);
         b.style.transform = `translate(${dx * 0.18}px, ${dy * 0.3}px)`;
       });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+      b.addEventListener('pointerleave', () => settle(b));
     });
   }
 
@@ -219,9 +229,10 @@
       c.addEventListener('pointermove', (e) => {
         const r = c.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        unsettle(c);
         c.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-3px)`;
       });
-      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+      c.addEventListener('pointerleave', () => settle(c));
     });
   }
   document.querySelector('.stamp')?.addEventListener('click', (e) => {

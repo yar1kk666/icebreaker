@@ -546,6 +546,8 @@
   const floes = [], shards = [], hops = [];
   let boatZ = 0, boatX = 0, targetX = 0, speed = 6, boatYaw = 0;
   let shipY = 0, shipVY = 0, shake = 0, broken = 0, rescued = 0;
+  // The autopilot is only an attract mode: once the player steers, the boat obeys them alone.
+  let everSteered = false;
   let lastInput = -1e9, nowS = 0, lastZone = -1, progressTick = 0;
   const isNarrow = () => canvas.clientWidth < 640;
   let steam = false, baseFov = 50;
@@ -738,7 +740,7 @@
     ray.setFromCamera(ndc, camera);
   }
   function steerTo() {
-    if (ray.ray.intersectPlane(plane, hit)) { targetX = Math.max(-STEER, Math.min(STEER, hit.x)); lastInput = nowS; }
+    if (ray.ray.intersectPlane(plane, hit)) { targetX = Math.max(-STEER, Math.min(STEER, hit.x)); lastInput = nowS; everSteered = true; }
   }
   canvas.addEventListener('pointerdown', (e) => {
     toNdc(e);
@@ -747,7 +749,8 @@
     steerTo(); kick();
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' && e.buttons === 0) return;
+    // Steer only while pressing (tap or drag the water); just moving the mouse past the demo does nothing.
+    if (e.buttons === 0) return;
     toNdc(e); steerTo();
   });
   // While Full Steam is held, the button captures the pointer, so the canvas gets no moves:
@@ -786,7 +789,7 @@
 
     // Autopilot when idle: aim for the nearest floe ahead, otherwise wander.
     if (steam) lastInput = nowS;
-    if (nowS - lastInput > 4) {
+    if (!everSteered && nowS - lastInput > 4) {
       let best = null, bestD = 1e9;
       for (const fl of floes) {
         const dz = boatZ - fl.z;
@@ -801,7 +804,7 @@
     const vx = (boatX - prevX) / Math.max(dt, 1e-4);
     // Keyboard steering (arrows / A D) and Full Steam (space or the button): speed x1.45 like the game.
     const kdir = (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : 0);
-    if (kdir) { targetX = Math.max(-STEER, Math.min(STEER, targetX + kdir * 11 * dt)); lastInput = nowS; }
+    if (kdir) { targetX = Math.max(-STEER, Math.min(STEER, targetX + kdir * 11 * dt)); lastInput = nowS; everSteered = true; }
     const cruise = steam ? 6 * 1.45 : 6;
     speed += (cruise - speed) * Math.min(1, dt * (steam ? 1.6 : 0.8));
     const fovWant = baseFov + (steam ? 6 : 0);
@@ -1020,6 +1023,7 @@
       kick();
     },
     setLevels(levels) { ship.apply(levels); },
+    state() { return { boatX, targetX, everSteered, steam }; },
     setSteam(on) { steam = !!on; kick(); window.dispatchEvent(new CustomEvent('ib-steam', { detail: { on: steam } })); },
   };
 

@@ -1,5 +1,14 @@
 // Page interactions: route ↔ demo, harbor upgrades, gallery, report composer.
 (() => {
+  // Hovered things glide back to rest with a soft spring instead of snapping.
+  const settle = (el, ms = 620) => {
+    const from = el.style.transform;
+    el.style.transform = '';
+    if (!from || !el.animate) return;
+    el._settle?.cancel();
+    el._settle = el.animate([{ transform: from }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.3,1.35,.5,1)' });
+  };
+  const unsettle = (el) => { if (el._settle) { el._settle.cancel(); el._settle = null; } };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => n.toLocaleString('en-US').replace(/,/g, ' ');
@@ -122,9 +131,10 @@
         if (e.pointerType !== 'mouse') return;
         const r = c.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        unsettle(c);
         c.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
       });
-      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+      c.addEventListener('pointerleave', () => settle(c));
     });
   }
 
