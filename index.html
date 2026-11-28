@@ -256,7 +256,7 @@
   .cur-dot {
     width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff;
     border: 3px solid var(--sea-deep); box-shadow: 0 3px 0 rgba(41, 69, 106, 0.28);
-    transition: opacity 0.25s, width 0.28s cubic-bezier(.3,1.6,.5,1), height 0.28s cubic-bezier(.3,1.6,.5,1), margin 0.28s cubic-bezier(.3,1.6,.5,1), background 0.2s, border-color 0.2s, scale 0.15s;
+    transition: opacity 0.25s, width 0.28s cubic-bezier(.3,1.6,.5,1), height 0.28s cubic-bezier(.3,1.6,.5,1), margin 0.28s cubic-bezier(.3,1.6,.5,1), background 0.2s, border-color 0.2s;
   }
   .cur-glow {
     width: 120px; height: 120px; margin: -60px 0 0 -60px;
@@ -269,7 +269,9 @@
     background: rgba(250, 194, 51, 0.22); border-color: #f0a91c; box-shadow: 0 3px 0 rgba(212, 154, 23, 0.35);
   }
   html.cursor-on.cursor-sea .cur-dot { background: rgba(255,255,255,0.35); border-color: #fff; box-shadow: 0 3px 0 rgba(41, 69, 106, 0.35); }
-  html.cursor-on.cursor-down .cur-dot { scale: 0.78; }
+  /* Press: the bead squeezes in place (a size change, not a scale that would shift it toward the corner). */
+  html.cursor-on.cursor-down .cur-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+  html.cursor-on.cursor-hover.cursor-down .cur-dot { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
   .cur-flake { position: fixed; left: 0; top: 0; z-index: 9998; pointer-events: none; opacity: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; color: #fff; filter: drop-shadow(0 1px 0 rgba(41, 69, 106, 0.35)); }
   .cur-flake svg { display: block; width: 100%; height: 100%; }
   html.has-cursor, html.has-cursor * { cursor: none !important; }
