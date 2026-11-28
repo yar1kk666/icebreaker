@@ -270,17 +270,35 @@
     });
   });
 
-  // ---------- Custom cursor with a soft glow ----------
+  // ---------- Custom cursor: a toy bead with a glow and a trail of snowflakes ----------
   if (fine) {
     const dot = document.createElement('div'), glow = document.createElement('div');
     dot.className = 'cur-dot'; glow.className = 'cur-glow';
     document.body.append(glow, dot);
     const root = document.documentElement;
     root.classList.add('has-cursor');
-    let x = -100, y = -100, gx = -100, gy = -100, raf = 0;
-    const HOVER = 'a, button, summary, [role="radio"], [role="button"], label, canvas, .card, input[type="range"]';
+    const FLAKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>';
+    let x = -100, y = -100, gx = -100, gy = -100, raf = 0, travel = 0, lx = 0, ly = 0, flakes = 0;
+    const HOVER = 'a, button, summary, [role="radio"], [role="button"], label, .card, input[type="range"]';
+    function flake(px, py, burst) {
+      if (reduce || flakes > 18) return;
+      flakes++;
+      const f = document.createElement('div');
+      f.className = 'cur-flake';
+      f.innerHTML = FLAKE;
+      document.body.append(f);
+      const a = burst ? Math.random() * Math.PI * 2 : 0;
+      const dx = burst ? Math.cos(a) * (26 + Math.random() * 20) : (Math.random() - 0.5) * 24;
+      const dy = burst ? Math.sin(a) * (26 + Math.random() * 20) : 22 + Math.random() * 20;
+      const s = 0.55 + Math.random() * 0.6, r = (Math.random() - 0.5) * 240;
+      f.animate([
+        { transform: `translate3d(${px}px, ${py}px, 0) scale(${s * 0.3}) rotate(0deg)`, opacity: 1 },
+        { transform: `translate3d(${px + dx * 0.4}px, ${py + dy * 0.3}px, 0) scale(${s}) rotate(${r * 0.4}deg)`, opacity: 1, offset: 0.25 },
+        { transform: `translate3d(${px + dx}px, ${py + dy}px, 0) scale(${s * 0.8}) rotate(${r}deg)`, opacity: 0 },
+      ], { duration: burst ? 650 : 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => { f.remove(); flakes--; };
+    }
     function tick() {
-      gx += (x - gx) * (reduce ? 1 : 0.18); gy += (y - gy) * (reduce ? 1 : 0.18);
+      gx += (x - gx) * (reduce ? 1 : 0.16); gy += (y - gy) * (reduce ? 1 : 0.16);
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
       raf = (Math.abs(x - gx) + Math.abs(y - gy) > 0.3) ? requestAnimationFrame(tick) : 0;
@@ -288,11 +306,19 @@
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
       x = e.clientX; y = e.clientY;
+      travel += Math.hypot(x - lx, y - ly); lx = x; ly = y;
+      if (travel > 70) { travel = 0; flake(x, y, false); }
       root.classList.add('cursor-on');
-      root.classList.toggle('cursor-hover', !!(e.target.closest && e.target.closest(HOVER)));
+      const t = e.target.closest ? e.target : null;
+      root.classList.toggle('cursor-hover', !!(t && t.closest(HOVER)));
+      root.classList.toggle('cursor-sea', !!(t && t.tagName === 'CANVAS'));
       if (!raf) raf = requestAnimationFrame(tick);
     }, { passive: true });
-    window.addEventListener('pointerdown', () => root.classList.add('cursor-down'));
+    window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      root.classList.add('cursor-down');
+      for (let i = 0; i < 5; i++) flake(e.clientX, e.clientY, true);
+    });
     window.addEventListener('pointerup', () => root.classList.remove('cursor-down'));
     document.addEventListener('mouseleave', () => root.classList.remove('cursor-on'));
     document.addEventListener('mouseenter', () => root.classList.add('cursor-on'));

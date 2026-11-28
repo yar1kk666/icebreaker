@@ -34,6 +34,7 @@
     --fuel: #f5854d;
     --drop: rgba(41, 69, 106, 0.09);
     --aurora: 0;
+    --hero-h: clamp(600px, 86vh, 780px);
     --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
     --font-body: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
     --font-mono: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
@@ -56,7 +57,7 @@
   }
 
   /* ---------- Hero: the sea ---------- */
-  .hero { position: relative; height: clamp(600px, 86vh, 780px); overflow: hidden; background: linear-gradient(180deg, var(--sky-top), var(--sky-low) 55%); }
+  .hero { position: relative; height: var(--hero-h); overflow: hidden; background: linear-gradient(180deg, var(--sky-top), var(--sky-low) 55%); }
   .hero::before {
     content: ""; position: absolute; inset: 0 0 auto 0; height: 58%; z-index: 1; pointer-events: none;
     background: linear-gradient(180deg, color-mix(in srgb, var(--sky-low) 55%, transparent), transparent);
@@ -250,21 +251,27 @@
   .faq details p { padding-bottom: 1.1rem; color: var(--muted); max-width: 60ch; }
   .faq details.anim { overflow: hidden; box-sizing: border-box; }
 
-  /* Custom cursor: a small dot with a soft glow that trails it (mouse and trackpad only) */
-  .cur-dot, .cur-glow { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; border-radius: 50%; opacity: 0; transition: opacity 0.25s; }
+  /* Custom cursor: a little toy bead with a soft glow and a trail of snowflakes (mouse only) */
+  .cur-dot, .cur-glow { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; border-radius: 50%; opacity: 0; }
   .cur-dot {
-    width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--accent);
-    box-shadow: 0 0 0 2px var(--surface), 0 0 10px 2px color-mix(in srgb, var(--sea-light) 70%, transparent);
-    transition: opacity 0.25s, width 0.2s, height 0.2s, margin 0.2s, background 0.2s;
+    width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff;
+    border: 3px solid var(--sea-deep); box-shadow: 0 3px 0 rgba(41, 69, 106, 0.28);
+    transition: opacity 0.25s, width 0.28s cubic-bezier(.3,1.6,.5,1), height 0.28s cubic-bezier(.3,1.6,.5,1), margin 0.28s cubic-bezier(.3,1.6,.5,1), background 0.2s, border-color 0.2s, scale 0.15s;
   }
   .cur-glow {
-    width: 90px; height: 90px; margin: -45px 0 0 -45px;
-    background: radial-gradient(circle, color-mix(in srgb, var(--sea-light) 45%, transparent) 0%, color-mix(in srgb, var(--sea-light) 14%, transparent) 40%, transparent 70%);
-    transition: opacity 0.25s, transform 0.25s;
+    width: 120px; height: 120px; margin: -60px 0 0 -60px;
+    background: radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(160, 222, 240, 0.35) 30%, rgba(160, 222, 240, 0) 68%);
+    transition: opacity 0.3s;
   }
   html.cursor-on .cur-dot, html.cursor-on .cur-glow { opacity: 1; }
-  html.cursor-on.cursor-hover .cur-dot { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px var(--accent), 0 0 14px 3px color-mix(in srgb, var(--sea-light) 60%, transparent); }
-  html.cursor-on.cursor-down .cur-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+  html.cursor-on.cursor-hover .cur-dot {
+    width: 38px; height: 38px; margin: -19px 0 0 -19px;
+    background: rgba(250, 194, 51, 0.22); border-color: #f0a91c; box-shadow: 0 3px 0 rgba(212, 154, 23, 0.35);
+  }
+  html.cursor-on.cursor-sea .cur-dot { background: rgba(255,255,255,0.35); border-color: #fff; box-shadow: 0 3px 0 rgba(41, 69, 106, 0.35); }
+  html.cursor-on.cursor-down .cur-dot { scale: 0.78; }
+  .cur-flake { position: fixed; left: 0; top: 0; z-index: 9998; pointer-events: none; width: 12px; height: 12px; margin: -6px 0 0 -6px; color: #fff; filter: drop-shadow(0 1px 0 rgba(41, 69, 106, 0.35)); }
+  .cur-flake svg { display: block; width: 100%; height: 100%; }
   html.has-cursor, html.has-cursor * { cursor: none !important; }
   html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: text !important; }
 
@@ -476,11 +483,16 @@
     font-weight: 600;
     background-color: var(--bg);
     background-image:
-      radial-gradient(circle at 12% 8%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
-      radial-gradient(circle at 70% 40%, rgba(255,255,255,0.8) 0 2px, transparent 3px),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='146' viewBox='0 0 84 146'%3E%3Cg fill='none' stroke='%23c9e2ee' stroke-width='1.4'%3E%3Cpath d='M42 1 83 24.5v47L42 95 1 71.5v-47z'/%3E%3Cpath d='M42 95v51M0 24.5 -41 1M84 24.5 125 1'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 240px 240px, 300px 300px, 84px 146px;
+      linear-gradient(180deg, var(--bg) 0, var(--bg) calc(var(--hero-h) + 40px), color-mix(in srgb, var(--bg) 0%, transparent) calc(var(--hero-h) + 520px)),
+      radial-gradient(1200px 600px at 85% calc(var(--hero-h) + 500px), rgba(255,255,255,0.7), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='146' viewBox='0 0 84 146'%3E%3Cg fill='none' stroke='%23cfe5ef' stroke-width='1.3'%3E%3Cpath d='M42 1 83 24.5v47L42 95 1 71.5v-47z'/%3E%3Cpath d='M42 95v51M0 24.5 -41 1M84 24.5 125 1'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 100% 100%, 84px 146px;
+    background-repeat: no-repeat, no-repeat, repeat;
   }
+  /* The sea ends in a soft snowy shore instead of a straight cut */
+  .hero-edge { position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: 46px; pointer-events: none; color: var(--bg); }
+  .hero-edge svg { display: block; width: 100%; height: 100%; }
+  .hud { padding-bottom: 2.4rem !important; }
   h1, h2, h3 { font-weight: 700; }
   h2 { letter-spacing: -0.015em; }
   h2 em {
@@ -511,9 +523,9 @@
   .badge img { border-radius: 9px; }
   .hero h1 { color: var(--ink); text-shadow: 0 4px 0 rgba(255, 255, 255, 0.75); }
   .hero h1 .sub { color: var(--accent); }
-  .hero .lede { color: var(--ink); background: color-mix(in srgb, var(--surface) 78%, transparent); border-radius: 18px; padding: 0.55rem 0.9rem; font-weight: 700; }
+  .hero .lede { color: var(--ink); font-weight: 800; text-shadow: 0 0 14px rgba(255,255,255,0.95), 0 0 4px rgba(255,255,255,0.9); }
   .hero.is-night h1 .sub { color: #8fe3f5; }
-  .hero.is-night .lede { background: rgba(8, 30, 48, 0.55); }
+  .hero.is-night .lede { color: #e4f1f7; text-shadow: 0 0 14px rgba(4,20,36,0.9), 0 0 4px rgba(4,20,36,0.8); }
   .chip {
     font: 800 0.82rem var(--font-body); background: var(--surface); color: var(--ink);
     border-radius: 999px; padding: 0.45rem 0.85rem; box-shadow: 0 3px 0 var(--drop); backdrop-filter: none;
@@ -614,7 +626,6 @@
   .topbar .sound-btn { border: 0; background: #eef5f9; }
   footer { border: 0; background: var(--surface); border-radius: 32px 32px 0 0; box-shadow: 0 -4px 0 var(--drop); }
   .to-top { color: var(--sea-deep); }
-  .cur-dot { background: var(--sea-deep); }
   @media (max-width: 640px) {
     .upg { grid-template-columns: auto minmax(0, 1fr); }
     .upg-ico { grid-row: 1 / span 4; align-self: start; }
@@ -651,6 +662,7 @@
       <a class="btn btn-ghost" href="#privacy">Privacy Policy</a>
     </nav>
   </div>
+  <div class="hero-edge" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path fill="currentColor" d="M0 30 C 70 14 130 12 200 22 S 330 40 420 26 S 560 6 660 20 S 800 40 900 24 S 1060 8 1140 20 L 1200 24 V 46 H 0 Z"/><path fill="rgba(255,255,255,0.7)" d="M0 30 C 70 14 130 12 200 22 S 330 40 420 26 S 560 6 660 20 S 800 40 900 24 S 1060 8 1140 20 L 1200 24 V 29 C 1140 26 1060 14 900 30 S 800 46 660 26 S 560 12 420 32 S 330 46 200 28 S 70 20 0 36 Z"/></svg></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="hud">
     <div class="wrap">
@@ -918,7 +930,7 @@
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
-<script src="hero3d.js?v=15"></script>
-<script src="page.js?v=15"></script>
-<script src="fx.js?v=15"></script>
+<script src="hero3d.js?v=16"></script>
+<script src="page.js?v=16"></script>
+<script src="fx.js?v=16"></script>
 </html>
