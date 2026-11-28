@@ -296,6 +296,10 @@
       const f = document.createElement('div');
       f.className = 'cur-flake';
       f.innerHTML = FLAKE;
+      // Born at the cursor and invisible: some browsers paint one frame before the animation
+      // starts, and the flake must not flash in the top-left corner.
+      f.style.transform = `translate3d(${px}px, ${py}px, 0) scale(0.2)`;
+      f.style.opacity = '0';
       document.body.append(f);
       const a = burst ? Math.random() * Math.PI * 2 : 0;
       const dx = burst ? Math.cos(a) * (26 + Math.random() * 20) : (Math.random() - 0.5) * 24;
@@ -305,7 +309,7 @@
         { transform: `translate3d(${px}px, ${py}px, 0) scale(${s * 0.3}) rotate(0deg)`, opacity: 1 },
         { transform: `translate3d(${px + dx * 0.4}px, ${py + dy * 0.3}px, 0) scale(${s}) rotate(${r * 0.4}deg)`, opacity: 1, offset: 0.25 },
         { transform: `translate3d(${px + dx}px, ${py + dy}px, 0) scale(${s * 0.8}) rotate(${r}deg)`, opacity: 0 },
-      ], { duration: burst ? 650 : 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => { f.remove(); flakes--; };
+      ], { duration: burst ? 650 : 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'backwards' }).onfinish = () => { f.remove(); flakes--; };
     }
     function tick() {
       gx += (x - gx) * (reduce ? 1 : 0.16); gy += (y - gy) * (reduce ? 1 : 0.16);
