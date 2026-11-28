@@ -750,6 +750,14 @@
     if (e.pointerType !== 'mouse' && e.buttons === 0) return;
     toNdc(e); steerTo();
   });
+  // While Full Steam is held, the button captures the pointer, so the canvas gets no moves:
+  // steer from the pointer anywhere on the page instead, and keep the autopilot out of it.
+  window.addEventListener('pointermove', (e) => {
+    if (!steam || e.target === canvas) return;
+    const r = canvas.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom) return;
+    toNdc(e); steerTo();
+  }, { passive: true });
 
   // ---------- Resize ----------
   function resize() {
@@ -777,6 +785,7 @@
     if ((progressTick = (progressTick + 1) % 8) === 0) window.dispatchEvent(new CustomEvent('ib-progress', { detail: { dist } }));
 
     // Autopilot when idle: aim for the nearest floe ahead, otherwise wander.
+    if (steam) lastInput = nowS;
     if (nowS - lastInput > 4) {
       let best = null, bestD = 1e9;
       for (const fl of floes) {
