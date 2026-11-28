@@ -624,8 +624,10 @@
   .voyage-bar { height: 4px; background: #e3eef4; }
   .voyage-fill {
     border-radius: 0 999px 999px 0;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--sea) 0%, transparent) 0, var(--sea) 72px, var(--sea-deep) 100%);
-    box-shadow: 6px 0 10px -2px color-mix(in srgb, var(--sea-light) 80%, transparent);
+    background: linear-gradient(90deg, var(--sea), var(--sea-deep));
+    /* The end under the boat fades out softly instead of stopping in a hard line */
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), rgba(0, 0, 0, 0.12) 100%);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), rgba(0, 0, 0, 0.12) 100%);
   }
   .topbar .sound-btn { border: 0; background: #eef5f9; }
   footer { border: 0; background: var(--surface); border-radius: 32px 32px 0 0; box-shadow: 0 -4px 0 var(--drop); }
