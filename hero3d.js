@@ -1,6 +1,7 @@
 // Icebreaker web demo: the game's boat, ice floes, fracture and waves, ported to three.js.
 // Coordinates match the game: the bow looks toward -Z, the boat sails toward -Z.
 (() => {
+  const tr = (k, ...a) => (window.SiteI18n ? SiteI18n.t(k) : k).replace(/\{(\d)\}/g, (m, i) => a[i]);
   const canvas = document.getElementById('sea');
   if (!canvas || !window.THREE) return;
   const T = window.THREE;
@@ -50,7 +51,7 @@
     return { dx: dx / l, dz: dz / l, k, om: Math.sqrt(9.81 * k) * 0.8, w, ph };
   });
   const AMP_BY_ZONE = [0.14, 0.2, 0.27, 0.3, 0.36, 0.42];
-  const ZONES = [[0, 'Quiet Bay'], [300, 'Ice Fields'], [900, 'Pack Ice'], [1800, 'Polar Night'], [2800, 'Ice Giants'], [4000, 'North Pole']];
+  const ZONES = [[0, tr('Quiet Bay')], [300, tr('Ice Fields')], [900, tr('Pack Ice')], [1800, tr('Polar Night')], [2800, tr('Ice Giants')], [4000, tr('North Pole')]];
   let time = 0, amp = 0.2;
   function wave(x, z) {
     let h = 0, gx = 0, gz = 0;
@@ -716,7 +717,7 @@
     broken++;
     hud.ice.textContent = broken;
     window.dispatchEvent(new CustomEvent('ib-break', { detail: { kind: fl.ki, total: broken, fromBoat } }));
-    if (hud.hint) hud.hint.textContent = broken < 3 ? 'Crack!' : rescued ? 'Penguins love your boat' : 'Keep smashing';
+    if (hud.hint) hud.hint.textContent = broken < 3 ? tr('Crack!') : rescued ? tr('Penguins love your boat') : tr('Keep smashing');
   }
 
   function rescue(fl) {

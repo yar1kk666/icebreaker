@@ -652,6 +652,10 @@
   .to-top { background: var(--sea-deep); color: #fff; border-radius: 999px; padding: 0.45rem 0.95rem; box-shadow: 0 4px 0 #2a63a3; }
   .to-top:hover { color: #fff; }
   .to-top:active { translate: 0 3px; box-shadow: 0 1px 0 #2a63a3; }
+  .lang-pick { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: #eef5f9; border: 0; border-radius: 999px; padding: 7px 28px 7px 12px; margin-right: 8px; cursor: pointer; appearance: none; -webkit-appearance: none; max-width: 130px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2329456a' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 10px; }
+  @media (max-width: 600px) { .lang-pick { max-width: 92px; font-size: 13px; padding: 6px 22px 6px 9px; margin-right: 4px; background-position: right 7px center; } }
+  .lang-pick:focus-visible { outline: 3px solid var(--sea-light); outline-offset: 2px; }
 </style>
 
 <div class="topbar" id="topbar">
@@ -933,6 +937,8 @@
   </div>
 </footer>
 
+<script src="site-i18n.js?v=1"></script>
+
 <script>
   // Copy email
   document.getElementById('copy-email').addEventListener('click', async (e) => {
@@ -940,18 +946,18 @@
     const el = document.getElementById('email');
     try {
       await navigator.clipboard.writeText(el.textContent.trim());
-      btn.textContent = 'Copied';
+      btn.textContent = SiteI18n.t('Copied');
     } catch (err) {
       const r = document.createRange(); r.selectNodeContents(el);
       const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Selected, press Copy';
+      btn.textContent = SiteI18n.t('Selected, press Copy');
     }
-    setTimeout(() => { btn.textContent = 'Copy email'; }, 2200);
+    setTimeout(() => { btn.textContent = SiteI18n.t('Copy email'); }, 2200);
   });
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
-<script src="hero3d.js?v=24"></script>
-<script src="page.js?v=24"></script>
-<script src="fx.js?v=24"></script>
+<script src="hero3d.js?v=25"></script>
+<script src="page.js?v=25"></script>
+<script src="fx.js?v=25"></script>
 </html>

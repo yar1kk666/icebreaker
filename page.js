@@ -1,5 +1,6 @@
 // Page interactions: route ↔ demo, harbor upgrades, gallery, report composer.
 (() => {
+  const tr = (k, ...a) => (window.SiteI18n ? SiteI18n.t(k) : k).replace(/\{(\d)\}/g, (m, i) => a[i]);
   // Hovered things glide back to rest with a soft spring instead of snapping.
   const settle = (el, ms = 620) => {
     const from = el.style.transform;
@@ -16,7 +17,7 @@
 
   // ---------- Route: live progress from the demo, click a sea to sail there ----------
   const ZM = [0, 300, 900, 1800, 2800, 4000];
-  const NAMES = ['Quiet Bay', 'Ice Fields', 'Pack Ice', 'Polar Night', 'Ice Giants', 'North Pole'];
+  const NAMES = ['Quiet Bay', 'Ice Fields', 'Pack Ice', 'Polar Night', 'Ice Giants', 'North Pole'].map((n) => tr(n));
   const stops = [...document.querySelectorAll('.stop')];
   const wrap = document.querySelector('.route-wrap'), fill = $('route-fill');
   let dist = 0;
@@ -37,7 +38,7 @@
     stops.forEach((s, i) => {
       s.classList.toggle('passed', i <= zi);
       s.classList.toggle('here', i === zi);
-      s.querySelector('.go').textContent = i === zi ? 'The demo is here' : 'Sail here';
+      s.querySelector('.go').textContent = i === zi ? tr('The demo is here') : tr('Sail here');
     });
     $('route-zone').textContent = NAMES[zi];
   }
@@ -61,11 +62,11 @@
     nets: I('<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>'),
   };
   const UPG = [
-    { id: 'engine', name: 'Engine', base: 40, stat: (l) => `Top speed ${(7 + 0.7 * l).toFixed(1)} m/s` },
-    { id: 'ram', name: 'Ram', base: 50, stat: (l) => `Damage ${100 + 25 * l}%${l >= 10 ? ' · saws' : l >= 8 ? ' · drill' : l >= 4 ? ' · ice blades' : ''}` },
-    { id: 'bunker', name: 'Fuel Tank', base: 35, stat: (l) => `Holds ${34 + 8 * l} fuel` },
-    { id: 'hull', name: 'Sturdy Hull', base: 45, stat: (l) => `Loses ${Math.round((1 - Math.pow(0.92, l)) * 100)}% less speed${l >= 10 ? ' · bridge' : l >= 7 ? ' · steel rails' : l >= 3 ? ' · armor' : ''}` },
-    { id: 'nets', name: 'Nets', base: 60, stat: (l) => `Pickup radius ${(2 + 0.45 * l).toFixed(1)} m, coins +${10 * l}%` },
+    { id: 'engine', name: tr('Engine'), base: 40, stat: (l) => tr('Top speed {0} m/s', (7 + 0.7 * l).toFixed(1)) },
+    { id: 'ram', name: tr('Ram'), base: 50, stat: (l) => tr('Damage {0}%', 100 + 25 * l) + (l >= 10 ? ' · ' + tr('saws') : l >= 8 ? ' · ' + tr('drill') : l >= 4 ? ' · ' + tr('ice blades') : '') },
+    { id: 'bunker', name: tr('Fuel Tank'), base: 35, stat: (l) => tr('Holds {0} fuel', 34 + 8 * l) },
+    { id: 'hull', name: tr('Sturdy Hull'), base: 45, stat: (l) => tr('Loses {0}% less speed', Math.round((1 - Math.pow(0.92, l)) * 100)) + (l >= 10 ? ' · ' + tr('bridge') : l >= 7 ? ' · ' + tr('steel rails') : l >= 3 ? ' · ' + tr('armor') : '') },
+    { id: 'nets', name: tr('Nets'), base: 60, stat: (l) => tr('Pickup radius {0} m, coins +{1}%', (2 + 0.45 * l).toFixed(1), 10 * l) },
   ];
   const cost = (base, l) => { const raw = base * Math.pow(1.9, l); const step = raw < 100 ? 5 : raw < 1000 ? 10 : 50; return Math.round(raw / step) * step; };
   const levels = Object.fromEntries(UPG.map((u) => [u.id, 0]));
@@ -76,9 +77,9 @@
         <span class="upg-ico" aria-hidden="true">${ICONS[u.id] || ''}</span>
         <span class="upg-name">${u.name}</span>
         <div class="upg-ctrl">
-          <button type="button" class="round" data-d="-1" aria-label="Lower ${u.name}">&minus;</button>
+          <button type="button" class="round" data-d="-1" aria-label="${tr('Lower {0}', u.name)}">&minus;</button>
           <span class="price"><i class="coin" aria-hidden="true"></i><b></b></span>
-          <button type="button" class="round" data-d="1" aria-label="Upgrade ${u.name}">+</button>
+          <button type="button" class="round" data-d="1" aria-label="${tr('Upgrade {0}', u.name)}">+</button>
         </div>
         <span class="upg-stat" aria-live="polite"></span>
         <span class="pips" aria-hidden="true">${'<i></i>'.repeat(10)}</span>
@@ -94,9 +95,9 @@
       UPG.forEach((u) => {
         const l = levels[u.id], row = $('upg-' + u.id);
         for (let i = 0; i < l; i++) spent += cost(u.base, i);
-        row.querySelector('.upg-stat').textContent = `Level ${l} · ${u.stat(l)}`;
+        row.querySelector('.upg-stat').textContent = `${tr('Level {0}', l)} · ${u.stat(l)}`;
         row.querySelectorAll('.pips i').forEach((p, i) => p.classList.toggle('on', i < l));
-        row.querySelector('.price b').textContent = l >= 10 ? 'Max' : fmt(cost(u.base, l));
+        row.querySelector('.price b').textContent = l >= 10 ? tr('Max') : fmt(cost(u.base, l));
         const [minus, plus] = row.querySelectorAll('.round');
         minus.disabled = l <= 0; plus.disabled = l >= 10;
       });
@@ -150,7 +151,7 @@
     const text = $('c-text').value.trim() || '(describe what happened)';
     const subject = `Icebreaker: ${topic}`;
     const body = `Hi!\n\nTopic: ${topic}\niPhone: ${model}\niOS: ${ios}\nWhere: ${$('c-sea').value}\n\n${topic === 'Idea for the game' ? 'My idea' : 'What happened'}:\n${text}\n\nSent from the Icebreaker support page`;
-    $('c-subject').textContent = 'Subject: ' + subject;
+    $('c-subject').textContent = tr('Subject:') + ' ' + subject;
     $('c-preview').textContent = body;
     $('c-mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return body;
@@ -163,13 +164,13 @@
     ['c-model', 'c-ios', 'c-sea', 'c-text'].forEach((id) => $(id).addEventListener('input', compose));
     $('c-copy').addEventListener('click', async (e) => {
       const btn = e.currentTarget, body = compose();
-      try { await navigator.clipboard.writeText(body); btn.textContent = 'Copied. Paste it into an email'; }
+      try { await navigator.clipboard.writeText(body); btn.textContent = tr('Copied. Paste it into an email'); }
       catch (err) {
         const r = document.createRange(); r.selectNodeContents($('c-preview'));
         const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        btn.textContent = 'Selected, press Copy';
+        btn.textContent = tr('Selected, press Copy');
       }
-      setTimeout(() => { btn.textContent = 'Copy message'; }, 2600);
+      setTimeout(() => { btn.textContent = tr('Copy message'); }, 2600);
     });
     compose();
   }

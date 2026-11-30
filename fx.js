@@ -1,5 +1,6 @@
 // Feel: game sounds, Full Steam, toasts and combos, top bar, title letters, ice bursts, counters.
 (() => {
+  const tr = (k, ...a) => (window.SiteI18n ? SiteI18n.t(k) : k).replace(/\{(\d)\}/g, (m, i) => a[i]);
   // Hovered things glide back to rest with a soft spring instead of snapping.
   const settle = (el, ms = 620) => {
     const from = el.style.transform;
@@ -42,7 +43,7 @@
     }
     soundBtns.forEach((b) => {
       b.setAttribute('aria-pressed', String(on));
-      b.querySelector('.label').textContent = on ? 'Sound on' : 'Sound';
+      b.querySelector('.label').textContent = on ? tr('Sound on') : tr('Sound');
     });
     try { localStorage.setItem('ib-sound', on ? '1' : '0'); } catch (e) { /* storage blocked */ }
   }
@@ -63,7 +64,7 @@
   }
 
   // ---------- Demo events: break sounds, combos, rescues, new seas ----------
-  const ZONES = ['Quiet Bay', 'Ice Fields', 'Pack Ice', 'Polar Night', 'Ice Giants', 'North Pole'];
+  const ZONES = ['Quiet Bay', 'Ice Fields', 'Pack Ice', 'Polar Night', 'Ice Giants', 'North Pole'].map((n) => tr(n));
   let combo = 0, comboTimer = 0, firstZone = true;
   window.addEventListener('ib-break', (e) => {
     const { kind, total } = e.detail;
@@ -72,19 +73,19 @@
     combo++;
     clearTimeout(comboTimer);
     comboTimer = setTimeout(() => { combo = 0; }, 1300);
-    if (combo === 3 || combo === 5 || combo === 8 || combo === 12) { say(`Combo ×${combo}`, 'Ice streak'); play('jingle_combo', 0.55); }
-    else if ([10, 25, 50, 100, 200].includes(total)) { say(`${total} floes`, 'Milestone'); play('coin_0', 0.7); }
+    if (combo === 3 || combo === 5 || combo === 8 || combo === 12) { say(tr('Combo ×{0}', combo), tr('Ice streak')); play('jingle_combo', 0.55); }
+    else if ([10, 25, 50, 100, 200].includes(total)) { say(tr('{0} floes', total), tr('Milestone')); play('coin_0', 0.7); }
   });
   window.addEventListener('ib-rescue', (e) => {
     play(pick(['pluck_0', 'pluck_1']), 0.7);
     setTimeout(() => play('land_0', 0.5), 120);
-    if (e.detail.full) say('Deck is full', 'Six penguins aboard');
-    else if (e.detail.total === 1) say('Penguin aboard!', 'Rescue');
+    if (e.detail.full) say(tr('Deck is full'), tr('Six penguins aboard'));
+    else if (e.detail.total === 1) say(tr('Penguin aboard!'), tr('Rescue'));
   });
   window.addEventListener('ib-zone', (e) => {
     if (firstZone) { firstZone = false; return; }
     const z = e.detail.zone;
-    say(ZONES[z], `Sea ${z + 1} of 6`);
+    say(ZONES[z], tr('Sea {0} of 6', z + 1));
     play('jingle_zone', 0.6);
   });
 
